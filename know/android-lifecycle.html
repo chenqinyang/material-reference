@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android app lifecycle · Lifecycle Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--muted:#51656b;--rule:#dbe3e3;--accent:#275cb7;--pale:#e7efff;--wash:#f3f6fa;--dark:#132b42;--h:38px;--left:166px;--pad:18px}
+body.android{--accent:#096954;--pale:#daf4e7;--wash:#f3f7f4;--dark:#113c38}
+body{margin:0;background:var(--wash);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{width:min(96%,1420px);margin:0 auto;padding:22px 0 14px}
+h1,h2,p,pre{margin:0}h1{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.05em;line-height:1.14}
+button,select{background:none;border:0;cursor:pointer;padding:0;font:inherit;color:inherit;border-radius:7px}
+button:disabled{opacity:.34;cursor:default}
+a{color:inherit;text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #de812f;outline-offset:2px;z-index:8}
+header,.flex,.controls,.transport,.picker,nav,.phaseHead,.readout,footer,.deviceNav,.countBox,.phoneTop,.returnBar,.controls2{display:flex;align-items:center}
+header,.controls,.phaseHead,footer,.countBox,.phoneTop{justify-content:space-between}
+header{gap:18px;margin:0 4px 17px}header p{color:var(--muted);font-size:14px;margin-top:5px}
+nav{padding:4px;border:1px solid var(--rule);border-radius:12px;background:#e8edee;gap:3px}
+nav a,nav span{font-size:13px;font-weight:600;white-space:nowrap;border-radius:8px;padding:6px 14px;color:#476065;text-decoration:none}
+nav span,nav a:hover{background:white;color:var(--accent);box-shadow:0 1px 4px #14292f1c}
+.sheet{overflow:hidden;border-radius:19px;background:white;border:1px solid #d5dfe0;box-shadow:0 6px 22px #162c3a09}
+.controls{gap:14px;padding:12px var(--pad);border-bottom:1px solid var(--rule);background:#fbfcfc}
+.transport{gap:6px;flex:1}
+.transport button,.controls2 button,#scenario{height:34px;padding:0 10px;background:white;font-size:13px;border:1px solid #d3dedf;font-weight:600}
+.transport button:hover,select:hover{background:var(--pale)}
+#play{width:90px;color:white;background:var(--accent);border:0}
+input[type=range]{min-width:55px;cursor:pointer;accent-color:var(--accent);flex:1}
+#seek{max-width:255px;margin:0 9px}.picker{gap:10px;font-size:13px;font-weight:600}
+#scenario{color:var(--accent);padding-right:6px}
+#jump{padding:7px 13px;color:var(--accent);background:var(--pale);font-weight:650;font-size:13px}
+#mobile{display:none}
+.scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#adc1c5 #eef2f3}
+#chart{position:relative;isolation:isolate;min-width:1110px;padding-inline:var(--pad)}
+.row{display:grid;grid-template-columns:var(--left) 1fr;height:var(--h);--bg:white;background:var(--bg)}
+.row:nth-child(odd){--bg:#fafbfc}
+.row .label,.axis .label{position:sticky;left:0;z-index:5;display:flex;gap:9px;align-items:center;font-size:13px;font-weight:610;background:var(--bg);box-shadow:-20px 0 var(--bg);border-bottom:1px solid #e8eded}
+.label i{font:600 11px ui-monospace,monospace;display:grid;place-items:center;width:24px;height:23px;border-radius:6px;background:var(--light);color:var(--color)}
+.track{position:relative;background:linear-gradient(90deg,#e4ebeeaa 1px,transparent 1px) 0/5% 100%;border-bottom:1px solid #e8eded;border-right:1px solid #edf1f2}
+.axis{height:42px;display:grid;grid-template-columns:var(--left) 1fr;--bg:white}
+.axis .label{font-size:11px;letter-spacing:1.25px;text-transform:uppercase;color:#536a71}
+.axis .track{background:none}
+.era,.block{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;white-space:nowrap;font-weight:610}
+.era{display:flex;align-items:center;gap:8px;padding:5px 0 5px 9px;color:#48616b;letter-spacing:-.2px}
+.era em{font:600 11px ui-monospace,monospace;color:var(--accent)}
+.era.hot,.era:hover{color:var(--accent);background:var(--pale)}
+.block{height:calc(var(--h) - 10px);z-index:2;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:var(--light);color:var(--color);letter-spacing:-.15px}
+.block.solid{color:white;background:var(--color);border-color:var(--color)}
+.block.soft{border-color:transparent;background:var(--light)}
+.block.quiet{color:#52686b;background:#f0f4f3;border-color:#e3e9e7;font-weight:500}
+.block.striped{background:repeating-linear-gradient(125deg,#f7f9f8,#f7f9f8 4px,#e5ecea 4px,#e5ecea 6px);color:#476260;border:1px solid #dce4e2}
+.block:hover,.block.selected{outline:2px solid #122f37;outline-offset:1px;z-index:4}
+.guides{position:absolute;left:calc(var(--left) + var(--pad));right:var(--pad);top:0;bottom:0;pointer-events:none;z-index:1}
+.guide{position:absolute;top:0;bottom:0;border-left:1px dashed #75959899}
+#needle{position:absolute;top:40px;bottom:0;width:2px;background:#172f3ba3}
+#needle:before{content:"";position:absolute;top:-3px;left:-5px;border:6px solid transparent;border-top:8px solid #162d3c}
+#front{z-index:3}
+.caption{position:absolute;font-size:12px;color:#576d74;top:50%;transform:translateY(-50%);white-space:nowrap}
+.detail{display:grid;grid-template-columns:215px 1.05fr 1fr;gap:clamp(18px,3.2vw,52px);background:var(--dark);color:white;padding:22px clamp(24px,3.2vw,50px);align-items:center}
+.monitor{display:flex;align-items:center;justify-content:center}
+.phone{position:relative;width:165px;height:304px;border:5px solid #0b141b;outline:1px solid #899b9e;border-radius:29px;background:white;color:#182d36;box-shadow:0 10px 26px #061a225c;overflow:hidden}
+.android .phone{border-radius:21px}
+.phone:before{content:'';position:absolute;background:#0b141b;top:5px;height:11px;width:44px;left:50%;transform:translateX(-50%);z-index:5;border-radius:10px}
+.android .phone:before{height:7px;width:7px;top:7px}
+.phone:after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:53px;height:3px;border-radius:8px;background:#152c37;z-index:5}
+.phoneTop{position:absolute;z-index:5;left:11px;right:11px;top:5px;font-size:8px;font-weight:700}
+.phoneTop svg{width:30px;height:9px}
+#device{position:absolute;inset:0}.splash,.home,.trip,.mask,.list{position:absolute;inset:0}
+[hidden]{display:none!important}
+.splash,.home,.mask,.list{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.splash{background:#eaf5f2}
+.appIcon{display:grid;place-items:center;width:49px;height:49px;background:#12685c;border-radius:14px;color:#eaffde;box-shadow:0 4px 12px #132b4219}
+.android .appIcon{border-radius:50%}
+.appIcon svg{width:35px;height:35px}
+.trip{padding:24px 10px 12px;background:#fff}
+.trip strong,.list strong{display:block;letter-spacing:-.8px;font-size:22px;line-height:1.2;margin:6px 0}
+.android .trip strong{font-size:19px;font-weight:530;margin:9px 2px 7px}
+#landscape{width:100%;height:82px;display:block;border-radius:9px}
+.android #landscape{border-radius:14px}
+.trip h3{margin:9px 1px 1px;font-size:13px;letter-spacing:-.3px}
+.trip p{font-size:9px;color:#537176;margin-left:1px}
+.countBox{border-top:1px solid #e8ecea;padding-top:10px;margin:13px 0 0;font-size:10px;font-weight:580}
+#add{height:26px;min-width:49px;color:#fff;background:var(--accent);font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px}
+.android #add{border-radius:18px}
+.home{background:linear-gradient(145deg,#85baff,#90e9df 55%,#367c93);justify-content:space-between;padding:43px 12px 18px}
+.android .home{background:linear-gradient(155deg,#a4ead3,#f4daa9 55%,#99bb9e)}
+.home .appIcon{width:34px;height:34px;border-radius:10px}
+.android .home .appIcon{border-radius:50%}
+.home svg{width:26px;height:26px}
+.home button{font-size:9px;display:grid;gap:4px;justify-items:center}
+.dock{display:flex;gap:8px;padding:7px 8px;border-radius:14px;background:#ffffff66}
+.dock i{width:22px;height:22px;border-radius:7px;background:#25a671}
+.dock i:nth-child(2){background:#3a80ee}.dock i:nth-child(3){background:#fff}.dock i:last-child{background:#fa7567}
+.mask{background:#13293960;backdrop-filter:blur(2px);z-index:3}
+.mask div{background:#fffffff2;padding:14px;border-radius:14px;color:#1d3641;font-size:11px;text-align:center}
+.mask button{display:block;color:var(--accent);font-weight:bold;margin:9px auto 0}
+.list{align-items:stretch;justify-content:flex-start;padding:30px 12px;background:#f1f5f9}
+.list span{display:block;background:white;border-radius:8px;padding:10px 6px;margin-top:8px;font-size:10px}
+.flag{font-weight:700;font-size:11px;color:#9fe8ce;letter-spacing:1.3px;text-transform:uppercase}
+#title{font-size:clamp(21px,1.8vw,27px);letter-spacing:-.7px;line-height:1.22;margin:8px 0}
+#explain{font-size:14px;color:#e6eff1;line-height:1.5;min-height:64px}
+#screenText{font-size:13px;color:#a7ead8;line-height:1.55;margin-top:10px}
+.readout{gap:8px;flex-wrap:wrap;margin-top:12px}
+.readout span{font-size:12px;color:#cfe0e5;padding:5px 9px;background:#ffffff12;border-radius:6px}
+.readout b{color:white;margin-left:4px}
+.readout b.pending{color:#ffdb89}
+.controls2{gap:10px;margin-top:16px}
+.controls2 button{background:transparent;border-color:#ffffff70;width:85px;height:29px;font-size:12px}
+.controls2 input{accent-color:#8de3c9}
+.codePane,.info{min-width:0}
+.codePane{padding:18px 20px;border-radius:12px;background:#061f28a1}
+.phaseHead{gap:10px;font-size:12px;color:#bbd3d9}
+.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#ff977d}.dots i+i{background:#f5c66b}.dots i:last-child{background:#7fe2ba}
+pre{font:13px/1.58 ui-monospace,Menlo,monospace;color:#e2f6ff;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:13px}
+#context{border-top:1px solid #ffffff28;margin-top:16px;padding-top:12px;font-size:12px;color:#b9d6dc;line-height:1.55}
+footer{gap:10px;margin:11px 4px;color:#546b70;font-size:12px;flex-wrap:wrap}
+footer a{margin-right:14px}
+@media(min-width:1300px){:root{--h:41px;--left:179px}.block,.era,.caption{font-size:13px}.label{font-size:14px!important}}
+@media(max-width:1155px){#mobile{display:block;font-size:12px;margin:0 4px 8px;color:#546b73}.detail{grid-template-columns:175px 1fr 1fr;gap:22px;padding:19px 20px}}
+@media(max-width:940px){.detail{grid-template-columns:174px 1fr}.codePane{grid-column:1/-1}.controls{flex-wrap:wrap}.picker{order:3}header{align-items:flex-start;flex-direction:column;gap:11px}.transport{flex:1 1 55%}.transport button{padding:0 8px}.picker{width:100%}#scenario{flex:1}}
+@media(max-width:620px){:root{--pad:11px;--left:119px;--h:36px}main{padding:13px 0}.row .label{font-size:12px}.label i{display:none}.axis .label{font-size:10px}.detail{grid-template-columns:1fr;gap:16px;padding:22px 17px}#seek{display:none}#play{width:72px}.transport{flex:0 0 auto}.controls{gap:8px}.controls button{font-size:12px}#jump{padding-inline:8px}.picker{font-size:12px}#chart{min-width:1065px}nav a,nav span{padding-inline:12px}.info{display:flex;flex-direction:column}.controls2{order:-1;margin:0 0 15px}.phone{height:294px}#explain{min-height:0}#scenario{max-width:68%}}
+@page{size:landscape;margin:7mm}
+@media print{*{print-color-adjust:exact}main{width:100%;padding:0}nav,.controls,.controls2,#mobile{display:none}#chart{min-width:0}.row,.axis{--left:130px}.block,.caption,.era{font-size:10px}:root{--h:30px;--left:130px}.detail{grid-template-columns:165px 1fr 1fr;gap:20px;padding:10px}.codePane{grid-column:auto}.phone{transform:scale(.88)}.sheet{box-shadow:none}footer{font-size:10px}}
+</style></head>
+<body class="android">
+<main>
+<header><div><h1>Android app lifecycle</h1><p>Activity + Jetpack Compose · Follow one screen from launch to its first frame and beyond.</p></div>
+<nav aria-label="Lifecycle references"><a href="browser-lifecycle.html">Browser</a><a href="ios-lifecycle.html">iOS</a><span aria-current="page">Android</span></nav></header>
+<p id="mobile">Swipe across the timeline to follow the sequence. Select a bar for details.</p>
+<div class="sheet">
+<div class="controls">
+<div class="transport"><button id="play">▶ Play</button><button id="reset" title="Restart" aria-label="Restart">↺</button><button id="prev" title="Previous event" aria-label="Previous event">←</button><button id="next" title="Next event" aria-label="Next event">→</button><input type="range" id="seek" aria-label="Timeline position" min="0" max="100" step=".1"></div>
+<div class="picker"><label for="scenario">After the tap</label><select id="scenario"><option value="home">Home and return</option><option value="pause">Brief interruption</option><option value="close">Finish the Activity</option></select></div>
+<button id="jump">＋ Tap counter</button></div>
+<div class="scroll" id="scroll" tabindex="0" aria-label="Lifecycle timeline"><div id="chart"></div></div>
+<div class="detail">
+<div class="monitor"><div class="phone" aria-label="Simulated Android screen">
+<div class="phoneTop"><span>9:41</span><svg viewBox="0 0 34 10" fill="currentColor" aria-hidden="true"><path d="M1 9V7h2v2m1 0V5h2v4m1 0V3h2v6m1 0V1h2v8"/><rect x="17" y="1" width="14" height="8" rx="2" stroke="currentColor" fill="none"/><rect x="18.5" y="2.5" width="10.5" height="5" rx="1"/><path d="M32 3h1v4h-1"/></svg></div>
+<div id="device">
+<div id="trip" class="trip" hidden><strong>Trips</strong><svg id="landscape" role="img" aria-label="A mountain lake at sunrise" viewBox="111 0 188 110" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#86ced5"/><stop offset=".65" stop-color="#ffedbf"/><stop offset="1" stop-color="#f8c986"/></linearGradient>
+        <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#aedcc7"/><stop offset="1" stop-color="#4aa5a9"/></linearGradient>
+        <path id="pine" d="M0 0 -3 8 -1 7 -5 13 -2 12 -6 19 -1 18 -1 21 1 21 1 18 6 19 2 12 5 13 1 7 3 8Z"/>
+        <g id="grove"><use href="#pine" transform="translate(0,5) scale(.8)"/><use href="#pine" x="7"/><use href="#pine" transform="translate(14,9) scale(.55)"/><use href="#pine" transform="translate(19,6) scale(.75)"/></g>
+      </defs>
+      <rect width="400" height="110" fill="url(#sky)"/>
+      <circle cx="274" cy="37" r="22" fill="#fff6c8"/>
+      <path d="M0 45 34 38 53 46 114 19 186 51 214 37 265 57 318 28 343 38 400 13V86H0Z" fill="#88b7af"/>
+      <path d="M0 56 38 35 69 42 101 29 118 31 152 8 173 22 186 20 217 44 236 48 279 74H0Z" fill="#477e89"/>
+      <path d="M152 8 181 54 157 38 143 49 129 43 77 65Z" fill="#659d9e"/>
+      <path d="m112 36 40-28 21 14 13-2 20 16-23-9-3 7-13-11-1 10-13-15-11 13 2-8-16 11 3-7Z" fill="#fffae6"/>
+      <path d="M0 46Q55 62 105 58L190 69 244 64 293 52 325 57 400 35V83H0" fill="#2d7279"/>
+      <path d="M0 72H400V110H0Z" fill="url(#lake)"/>
+      <path d="M230 75h70l-50 3 45 2-33 3 21 3-42 2 29-4-40-4 32-3Z" fill="#fdefbc" opacity=".84"/>
+      <path d="M0 53 58 67 134 72 198 81H0ZM400 50 347 65 296 75 400 79Z" fill="#19575d"/>
+      <g fill="#19575d"><use href="#grove" transform="translate(52,54) scale(.8)"/><use href="#grove" transform="translate(68,61) scale(.5)"/><use href="#grove" transform="translate(348,50) scale(.85)"/><use href="#grove" transform="translate(332,59) scale(.5)"/></g>
+      <g fill="#0b4148"><path d="M0 60Q67 93 160 95L212 110H0ZM400 65 344 87 258 110H400Z"/><use href="#grove" transform="translate(5,11) scale(3.5)"/><use href="#grove" transform="translate(65,54) scale(1.7)"/><use href="#grove" transform="translate(101,67) scale(1.3)"/><use href="#grove" transform="translate(359,23) scale(2.8)"/><use href="#grove" transform="translate(323,61) scale(1.6)"/></g>
+      <path d="M184 88h30m-46-3h22m98-2h30m-72 12h19" fill="none" stroke="#cfebe0" stroke-linecap="round" stroke-width="1.5"/>
+      <path d="M204 15q4-1 6 3 1-4 5-5m10 11q3-1 5 2 2-4 5-4" fill="none" stroke="#35616a" stroke-width="1.4" stroke-linecap="round"/>
+    </svg><h3>Alpine Lake</h3><p>4.8 km · Lakeside trail</p><div class="countBox"><span>Visitors</span><button id="add" aria-label="Add one visitor">＋ <b id="number">0</b></button></div></div>
+<div id="splash" class="splash" hidden><span class="appIcon"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="25" cy="10" r="5" fill="#ffd682"/><path d="M1 28 14 6 26 28Z" fill="#ddf9de"/><path d="M12 28 24 15 35 28Z" fill="#91deba"/></svg></span></div>
+<div id="home" class="home" hidden><button id="return"><span class="appIcon"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="25" cy="10" r="5" fill="#ffd682"/><path d="M1 28 14 6 26 28Z" fill="#ddf9de"/><path d="M12 28 24 15 35 28Z" fill="#91deba"/></svg></span><span>Trips</span></button><div class="dock"><i></i><i></i><i></i><i></i></div></div>
+<div id="list" class="list" hidden><strong>Explore</strong><span>Alpine Lake　 ›</span><span>Pine Ridge　 ›</span><span>River Walk　 ›</span></div>
+<div id="mask" class="mask" hidden><div>System interruption<button id="dismiss">Dismiss</button></div></div>
+</div></div></div>
+<div class="info">
+<div id="flag" class="flag"></div>
+<h2 id="title"></h2><p id="explain"></p>
+<div class="readout"><span>State <b id="state"></b></span><span>Screen <b id="pixels"></b></span></div>
+<p id="screenText" aria-live="polite"></p>
+<div class="controls2"><button id="play2">▶ Play</button><input id="seek2" type="range" aria-label="Phone preview position" min="0" max="100" step=".1"></div>
+</div>
+<div class="codePane"><div class="phaseHead"><span id="language">Kotlin · example</span><span class="dots"><i></i><i></i><i></i></span></div><pre id="code"></pre><p id="context"></p></div>
+</div></div>
+<footer><span>Illustrative sequence, not elapsed time. Select a bar for its callback or code. Frame and effect timing can vary.</span><aside><a href="https://developer.android.com/guide/components/activities/activity-lifecycle">Activity</a><a href="https://developer.android.com/develop/ui/compose/phases">Compose phases</a><a href="https://developer.android.com/develop/ui/compose/side-effects">Effects</a><a href="https://developer.android.com/develop/ui/compose/state-saving">State</a></aside></footer>
+</main>
+<script>
+'use strict';
+const ios=false;
+const $=id=>document.getElementById(id);
+function make(tag,cls,parent,text=''){
+ const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.appendChild(node);return node;
+}
+const colors=[
+ ['#285a63','#e1efee','#bcdfdb'],['#9c4a1f','#ffeadb','#f2c6ac'],
+ ['#215ca3','#e3efff','#bed5ef'],['#75501b','#fff0ca','#efcf8f'],
+ ['#5a43a2','#ebe7ff','#d6ccf8'],['#106850','#dbf3e7','#afe1cc']
+];
+let events=[],chapters=[],track,lane,selected,time=36,playing=false,frame,last,mode='home',startView=true,base=0;
+const chart=$('chart'),scrollBox=$('scroll');
+const route=()=>mode==='home'?'Home and return':mode==='pause'?'Interruption':ios?'Pop screen':'Finish activity';
+function row(title,color,symbol){
+ const r=make('div','row',chart);lane=title;
+ colors[color].forEach((v,i)=>r.style.setProperty(['--color','--light','--line'][i],v));
+ const l=make('div','label',r);make('i','',l,symbol);make('span','',l,title);
+ track=make('div','track',r)
+}
+function bar(a,b,label,title,detail,code,style='solid',rank=2){
+ const el=make('button','block '+style,track,label);
+ el.style.left=a+'%';el.style.width='calc('+(b-a)+'% - 2px)';
+ el.title=title;el.setAttribute('aria-label',lane+' · '+title);
+ const obj={a,b,label,title,detail,code,el,lane,rank};
+ events.push(obj);el.onclick=()=>{stopPlayback();seek(a,obj,true)}
+}
+function hint(x,s){make('span','caption',track,s).style.left=x+'%'}
+function fit(){
+ const bars=events.map(({el})=>el);
+ for(const el of bars)el.style.fontSize='';
+ const sizes=bars.map(el=>[el.clientWidth,el.scrollWidth]);
+ for(let i=0;i<bars.length;i++){
+  const [w,full]=sizes[i];
+  if(w>0&&full>w)bars[i].style.fontSize=Math.max(9,Math.floor((w-4)*parseFloat(getComputedStyle(bars[i]).fontSize)/full*10)/10)+'px'
+ }
+}
+function build(){
+ events=[];chapters=[];chart.replaceChildren();
+ const close=mode==='close',home=mode==='home',brief=mode==='pause';
+ const n=base,m=base+1;
+ const axis=make('div','axis',chart);make('div','label',axis,'Sequence →');const head=make('div','track',axis);
+ const phases=[[0,42,'Cold launch'],[42,61,'Tap +1'],[61,77,close?(ios?'Navigate back':'Finish'):home?'Home':'Interrupt'],[77,100,close?(ios?'Previous screen':'Activity ends'):home?'Return':'Resume']];
+ phases.forEach(([a,b,t],i)=>{
+  const el=make('button','era',head);el.style.left=a+'%';el.style.width='calc('+(b-a)+'% - 3px)';
+  make('em','',el,'0'+(i+1));make('span','',el,t);
+  el.onclick=()=>{stopPlayback();seek(a,null,true)};chapters.push({a,b,t,el})
+ });
+ const life=(a,b,label,detail)=>bar(a,b,label,label,detail,ios?'scene.activationState':'lifecycle.currentState','soft',0);
+ if(ios){
+  row('Scene state',0,'◉');
+  life(0,14,'Connecting','UIKit is preparing the window scene for this launch. A process can manage several scenes.');
+  life(14,29,'Inactive','The scene is entering the foreground but has not yet started receiving normal interaction.');
+  life(29,close?100:61,'Active','The scene can handle user interaction. Navigating within the same scene does not require an app lifecycle transition.');
+  if(!close){
+   life(61,home?69:77,'Inactive','The scene temporarily stops receiving normal interaction. This can happen without going to the background.');
+   if(home){
+    life(69,77,'Background','The scene is offscreen. The system may suspend the process or reclaim its memory. This example keeps it alive.');
+    life(77,89,'Inactive','The existing scene is returning to the foreground.');
+   }
+   life(home?89:77,100,'Active','The existing scene can handle input again.');
+  }
+  row('App delegate',1,'A');
+  bar(0,12,'didFinish…','application(_:didFinishLaunchingWithOptions:)','The system starts the process. The app delegate finishes application-wide setup. This callback runs once for this launch.','func application(\n  _ app: UIApplication,\n  didFinishLaunchingWithOptions options:\n    [UIApplication.LaunchOptionsKey: Any]?\n) -> Bool { true }');
+  hint(14,'App startup runs once per process launch');
+  row('Scene delegate',2,'S');
+  bar(6,14,'Connect','scene(_:willConnectTo:options:)','The scene delegate connects a window to this scene. This example uses a navigation controller with a SwiftUI trip screen hosted by UIKit.','let trip = UIHostingController(\n  rootView: TripView()\n)\nnavigation.setViewControllers(\n  [list, trip], animated: false\n)\nwindow.rootViewController = navigation\nwindow.makeKeyAndVisible()');
+  const fg=(a,b)=>bar(a,b,'Foreground','sceneWillEnterForeground(_:)','Prepare to show this scene. Refresh data that may have changed while it was away.','func sceneWillEnterForeground(\n  _ scene: UIScene\n) { refreshIfNeeded() }');
+  const active=(a,b)=>bar(a,b,'Active','sceneDidBecomeActive(_:)','Resume interactive work for the scene. The first app frame can be presented separately from this callback.','func sceneDidBecomeActive(\n  _ scene: UIScene\n) { resumeInteraction() }');
+  fg(14,26);active(29,38);
+  if(!close){
+   bar(61,69,'Resign','sceneWillResignActive(_:)','The scene is about to lose active status. Pause work that requires interaction. A brief interruption can return straight to active.','func sceneWillResignActive(\n  _ scene: UIScene\n) { pauseInteraction() }','solid',5);
+   if(home){
+    bar(69,77,'Background','sceneDidEnterBackground(_:)','The user has gone Home. Save important changes early and release resources that are safe to discard. A later termination callback is not guaranteed.','func sceneDidEnterBackground(\n  _ scene: UIScene\n) { saveDraft() }');
+    fg(77,89)
+   }
+   active(home?89:77,100)
+  }else hint(62,'Scene stays active');
+  row('View controller',3,'VC');
+  bar(8,19,'viewDidLoad','viewDidLoad()','The hosting controller has loaded its view hierarchy. This is a place for one-time setup for this loaded view. A loaded view need not be visible yet.','override func viewDidLoad() {\n  super.viewDidLoad()\n  configureNavigation()\n}');
+  bar(19,31,'Will appear','viewWillAppear(_:)','The controller’s view is about to join the visible hierarchy. Appearance callbacks can repeat if the same controller is shown again.','override func viewWillAppear(_ animated: Bool) {\n  super.viewWillAppear(animated)\n}');
+  bar(36,48,'Did appear','viewDidAppear(_:)','The controller has finished appearing. This callback describes the presentation transition. The display system determines exact frame timing.','override func viewDidAppear(_ animated: Bool) {\n  super.viewDidAppear(animated)\n}');
+  if(close){
+   bar(61,77,'Will disappear','viewWillDisappear(_:)','The user navigates back. UIKit begins removing the hosted trip screen from the navigation stack.','navigationController?\n  .popViewController(animated: true)','solid',5);
+   bar(77,92,'Did disappear','viewDidDisappear(_:)','The transition is complete. The list underneath is visible. This example releases the popped controller.','override func viewDidDisappear(_ animated: Bool) {\n  super.viewDidDisappear(animated)\n}')
+  }else hint(61.8,'The same controller stays mounted');
+  row('SwiftUI view',4,'UI');
+  bar(20,30,'body','Evaluate body','SwiftUI evaluates the view description and tracks the state that it reads. The system can evaluate body multiple times before a frame is shown.','var body: some View {\n  Button("+ \\(count)") { count += 1 }\n}');
+  bar(30,39,'onAppear','.onAppear','The view’s appearance action completes before its first displayed frame. This callback can run again when the view reappears.','TripContent()\n  .onAppear { logVisit() }');
+  bar(46,54,'body','Reevaluate body','The counter changed. SwiftUI reevaluates the affected part of the hierarchy and reconciles the new button label.','Text("\\(count)")\n// New label: '+m);
+  if(close)bar(77,91,'onDisappear','.onDisappear','The trip view has disappeared. Its identity and local state are discarded when it leaves this hierarchy.','TripContent()\n  .onDisappear { stopTracking() }');
+ }else{
+  row('Activity state',0,'◉');
+  life(0,10,'Launching','The system is starting the process for this cold launch.');
+  life(10,19,'Created','The Activity is being initialized. State names here are simplified lifecycle stages.');
+  life(19,28,'Started','The Activity is becoming visible. The first frame can still be pending.');
+  life(28,61,'Resumed','This example is a foreground, interactive Activity. Resuming does not prove a particular frame has reached the screen.');
+  life(61,brief?77:69,'Paused','The Activity loses foreground interaction. It can remain visible, for example under a translucent Activity.');
+  if(!brief)life(69,close?77:85,'Stopped','The Activity is no longer visible. The instance can remain in memory.');
+  if(close)life(77,100,'Destroyed','The Activity instance has ended. This alone does not end the application process.');
+  else{
+   if(home)life(85,92,'Started','The stopped Activity has started again.');
+   life(home?92:77,100,'Resumed','The same Activity can handle the next interaction.')
+  }
+  row('Application',1,'A');
+  bar(0,10,'onCreate','Application.onCreate()','Android creates the Application for this process. This launch setup is separate from the Activity’s own onCreate callback.','class TripsApp : Application() {\n  override fun onCreate() {\n    super.onCreate()\n    initServices()\n  }\n}');
+  hint(12,'Application startup runs once per process');
+  row('Activity',2,'AC');
+  const on=(a,b,name,why,rank=2)=>bar(a,b,name,name+'()',why,'override fun '+name+'() {\n  super.'+name+'()\n}','solid',rank);
+  bar(10,19,'onCreate','Activity.onCreate()','Create the Activity and install the Compose UI. A new instance also receives onCreate after recreation.','override fun onCreate(state: Bundle?) {\n  super.onCreate(state)\n  setContent { TripScreen() }\n}');
+  const start=(a,b)=>on(a,b,'onStart','The Activity enters its visible lifetime. Start work that should run while visible.');
+  const resume=(a,b)=>on(a,b,'onResume','The Activity resumes foreground interaction. This callback is separate from Compose entering the composition or drawing a frame.');
+  start(19,28);resume(28,39);
+  on(61,brief?72:69,'onPause',close?'The user finishes this Activity. It first leaves the resumed state.':'The Activity leaves the resumed state. Here it can remain briefly visible. Keep this callback quick.',5);
+  if(!brief)on(69,77,'onStop','The Activity is no longer visible. Release resources needed only while visible. Stopping does not automatically dispose of this composition.');
+  if(close)on(77,90,'onDestroy','This Activity finishes normally and releases its resources. Process death can bypass this callback, so persist important data earlier.',5);
+  else{
+   if(home){
+    on(77,85,'onRestart','The stopped Activity instance survived. Android calls onRestart before onStart. If the process had died, a new instance would instead receive onCreate.');
+    start(85,92)
+   }
+   resume(home?92:77,100)
+  }
+  row('Content host',3,'UI');
+  bar(12,24,'setContent','Install Compose content','ComponentActivity.setContent supplies the root composable. Initial composition can occur when the host view attaches to its window.','setContent {\n  TripsTheme { TripScreen() }\n}');
+  if(close)bar(61,71,'finish()','Finish this Activity','The button asks Android to finish this Activity. This sample has no Activity underneath it, so the launcher becomes visible.','finish()');
+  else hint(61.8,'The existing content host survives');
+  row('Compose',4,'C');
+  bar(23,32,'Compose','Initial composition','Compose executes the composable functions that describe this UI and tracks state reads. Layout and drawing follow.','@Composable\nfun TripScreen() {\n  TripContent()\n}');
+  bar(46,56,'Recompose','Recompose the counter','A new value invalidates the composition scopes that read it. Unaffected parts can be skipped.','Button(onClick = { count++ }) {\n  Text("+ $count")\n}');
+  if(close)bar(78,92,'Dispose','Leave the composition','The composition is disposed with its host. A DisposableEffect can release resources, and active composition-scoped coroutines are cancelled.','DisposableEffect(Unit) {\n  val observer = subscribe()\n  onDispose { observer.cancel() }\n}')
+ }
+ row(ios?'@State':'rememberSaveable',4,'#');
+ const init=ios?20:23;
+ bar(init,init+12,'Initial '+n,ios?'Initialize @State':'Initialize saveable state',ios?'SwiftUI manages this counter for the lifetime of the view identity. It survives body reevaluation, but it is not persistent storage.':'This counter is a small saveable value. It survives recomposition. Android can also restore it after eligible recreation through saved instance state.',ios?'@State private var count = '+n:'var count by rememberSaveable {\n  mutableIntStateOf('+n+')\n}','',1);
+ bar(42,50,n+' → '+m,'Tap the counter','The action changes the counter now. The previous frame remains visible until the UI system presents the updated one.',ios?'Button("+ \\(count)") {\n  count += 1\n}':'Button(onClick = { count++ }) {\n  Text("+ $count")\n}','solid',5);
+ bar(50,close?77:100,close?'Value '+m:'Value '+m+' retained','State stays in memory',close?'The value is still associated with this screen until its removal.':'The same screen instance remains alive in this example. Its existing value is available when the user returns.',ios?'// Same view identity\ncount  // '+m:'// Same composition\ncount  // '+m,'soft',0);
+ if(close)bar(77,100,'State released','Local state ends with this screen',ios?'Returning to a fresh trip screen creates new local state unless you store it elsewhere.':'Finishing discards this screen’s state. Saveable state is intended for recreation, not permanent storage.','// Store long-lived data separately.','quiet',0);
+ row(ios?'.task(id:)':'LaunchedEffect',4,'ƒ');
+ for(const [a,b,v] of [[32,41,n],[53,61,m]]){
+  bar(a,b,'Key '+v,ios?'Run a view task':'Launch the keyed effect',ios?'This optional task is tied to the view. Changing count cancels the previous task if it is running and starts work for the new key. Timing relative to the frame can vary.':'When this effect enters composition it launches a coroutine. A changed key cancels any previous running coroutine and starts another. This is not a frame callback.',ios?'.task(id: count) {\n  await loadTips(for: count)\n}':'LaunchedEffect(count) {\n  loadTips(count)\n}','',1)
+ }
+ if(close)bar(78,95,'Cancel if running','Cancel view-scoped work',ios?'SwiftUI can cancel the task when its view disappears. Asynchronous work should cooperate with cancellation.':'The effect leaves composition and its coroutine is cancelled. Long-running work should cooperate with cancellation.',ios?'try Task.checkCancellation()':'ensureActive()','striped',1);
+ else hint(62,'No new key on return');
+ row(ios?'Layout & render':'Layout & draw',5,'◇');
+ bar(30,36,'Layout','Size and place content',ios?'The UI system calculates sizes and positions. Layout can repeat before a frame is presented.':'Compose measures and places the UI, then records drawing operations for the frame.','// Measure → place → draw','',1);
+ bar(54,59,'Draw','Prepare the new frame','The new counter label is ready to draw. The system can reuse unchanged layout and graphics. The device still shows the previous frame.','// Updated label: '+m,'solid',2);
+ if(!close&&home)bar(82,95,'Show again','Present the existing screen','The system presents the existing UI again. It may show a saved snapshot during the transition. This does not require rebuilding the entire screen.','// Existing screen and state','',1);
+ row('Phone screen',5,'▣');
+ bar(0,36,ios?'Launch screen':'Splash screen','The system covers startup',ios?'The static launch screen fills the display until the first app frame is ready. This sample uses a plain launch background.':'Android shows its system splash screen while the Activity prepares the first app frame. This example uses Android 12 or later.',ios?'// Static launch appearance':'// System splash screen','quiet',0);
+ bar(36,59,'First frame · '+n,'The first app frame appears','The heading, artwork and counter are now visible. This is the first displayed app frame in the example.','Trips  →  '+n,'solid',5);
+ bar(59,brief?61:69,brief?'✓':'Count '+m,'The new value is visible','The displayed button now matches the updated value. No app relaunch was required.','Trips  →  '+m,'solid',5);
+ if(brief){
+  bar(61,77,'Overlay','A temporary interruption','The trip is still visible underneath an illustrative system overlay. This scenario does not take the app fully offscreen.','// Visible behind the interruption','striped',1);
+  bar(77,100,'Count '+m,'The interruption ends','The existing content is visible again, with the same counter value.','Trips  →  '+m,'solid',0)
+ }else if(close){
+  bar(69,100,ios?'Previous screen':'Home screen','The trip leaves the screen',ios?'The previous controller becomes visible as the navigation transition completes.':'The launcher is visible. This example explicitly finishes its only Activity.',ios?'Explore':'Home','quiet',1)
+ }else{
+  bar(69,84,'Home screen','The app is offscreen','The process survives in this example. A background app can be removed under memory pressure.','// No app pixels visible','striped',1);
+  bar(84,100,'Count '+m,'Return to the existing trip','The original counter is still visible. No new launch or counter initialization is required.','Trips  →  '+m,'solid',2)
+ }
+ const guides=make('div','guides',chart);
+ for(const x of [42,61,77])make('div','guide',guides).style.left=x+'%';
+ const front=make('div','guides',chart);front.id='front';make('div','',$('front')).id='needle';
+ events.sort((a,b)=>a.a-b.a||b.rank-a.rank);
+ fit()
+}
+function write(id,v){if($(id).textContent!==v)$(id).textContent=v}
+function preview(){
+ const home=mode==='home',brief=mode==='pause',close=mode==='close';
+ const covered=brief&&time>=61&&time<77;
+ const behind=home&&time>=69&&time<84;
+ const left=close&&time>=69;
+ const splash=time<36;
+ const gone=close&&time>=77;
+ const count=time<59?base:base+1;
+ const pending=time>=42&&time<59;
+ const visible=!(splash||behind||left);
+ $('splash').hidden=!splash;
+ $('trip').hidden=!visible;
+ $('mask').hidden=!covered;
+ $('home').hidden=!(behind||(left&&!ios));
+ $('list').hidden=!(left&&ios);
+ $('add').disabled=covered||!visible;
+ write('number',String(count));
+ write('state',gone?'Released':time<(ios?20:23)?'—':String(time<42?base:base+1));
+ write('pixels',splash?(ios?'Launch':'Splash'):behind?'Home':covered?'Overlay':left?(ios?'Explore':'Home'):String(count));
+ $('pixels').classList.toggle('pending',pending);
+ let msg;
+ if(splash)msg='The phone still shows the '+(ios?'static launch screen.':'system splash screen.');
+ else if(pending)msg='State is already '+(base+1)+'. The display still shows '+base+' until the next frame.';
+ else if(covered)msg='The trip stays visible underneath. Dismiss the interruption to resume.';
+ else if(behind)msg='The app is offscreen. Tap the Trips icon to return.';
+ else if(left)msg=ios?'The previous screen is visible. The scene is still active.':'The launcher is visible. Tap Trips to simulate a fresh launch.';
+ else if(time<42)msg='Tap + on the phone to change the counter and follow the next frame.';
+ else if(time>=61&&time<69&&!brief)msg='The transition has begun. The last app frame is still visible.';
+ else msg='The button now shows '+count+'. '+(time>=77?'The same screen instance survived.':'The display matches its state.');
+ write('screenText',msg);
+ const context=close?(ios?'Popping a view controller changes the navigation stack. It does not background the scene.':'Finishing destroys this Activity normally. The application process may continue running.'):brief?(ios?'Example: a system panel temporarily interrupts the active scene without sending it to the background.':'Example: a translucent Activity covers part of the screen. The original Activity pauses but stays visible.'):(ios?'One UIKit scene hosts a SwiftUI screen. The process survives the trip Home. iOS can suspend or terminate background apps.':'A single ComponentActivity hosts Compose. This instance survives the trip Home. Process death can skip onDestroy and require a new launch.');
+ write('context',context)
+}
+function syncPlay(){
+ const label=playing?'Ⅱ Pause':time>=100?'↻ Replay':'▶ Play';
+ write('play',label);write('play2',label)
+}
+function seek(t,chosen=null,follow=false){
+ time=Math.max(0,Math.min(100,t));
+ const idx=events.findLastIndex(e=>e.a<=time);
+ const item=chosen||events.find(e=>e.a===events[idx].a);
+ const phase=chapters.find(p=>time>=p.a&&time<p.b)||chapters.at(-1);
+ $('seek').value=$('seek2').value=time;
+ $('needle').style.left=time+'%';
+ if(item!==selected){
+  if(selected)selected.el.classList.remove('selected');
+  selected=item;item.el.classList.add('selected');
+  write('title',item.title);write('explain',item.detail);write('code',item.code);
+ }
+ write('flag',phase.t+'  /  '+item.lane);
+ chapters.forEach(c=>c.el.classList.toggle('hot',c===phase));
+ $('prev').disabled=time===0&&selected===events[0];$('next').disabled=time>=100;
+ preview();syncPlay();
+ if(follow&&scrollBox.scrollWidth>scrollBox.clientWidth){
+  const x=$('needle').getBoundingClientRect().left-scrollBox.getBoundingClientRect().left;
+  const left=chart.querySelector('.label').offsetWidth+16;
+  if(x<left||x>scrollBox.clientWidth-70)scrollBox.scrollLeft+=x-left-(scrollBox.clientWidth-left)*.26
+ }
+}
+function stopPlayback(){
+ playing=false;startView=false;cancelAnimationFrame(frame);syncPlay()
+}
+function tick(now){
+ if(!playing)return;
+ const target=time+(now-last)/210;last=now;
+ seek(target,null,true);
+ if(time>=100)stopPlayback();else frame=requestAnimationFrame(tick)
+}
+function play(){
+ if(playing){stopPlayback();return}
+ if(startView||time>=100){base=0;build();seek(0,null,true)}
+ startView=false;playing=true;last=performance.now();syncPlay();frame=requestAnimationFrame(tick)
+}
+function step(delta){
+ if(time>=100&&delta>0)return;
+ stopPlayback();let ix=events.indexOf(selected)+delta;
+ if(time>=100&&delta<0)ix=events.length-1;
+ if(ix>=events.length){seek(100,null,true);return}
+ const item=events[Math.max(0,ix)];seek(item.a,item,true)
+}
+function jump(t,auto=false){
+ stopPlayback();seek(t,null,true);if(auto)play()
+}
+function add(){
+ const shown=time>=59&&!(mode==='close'&&time>=69)?base+1:base;
+ base=shown;build();jump(42,true)
+}
+$('add').onclick=$('jump').onclick=add;
+$('play').onclick=$('play2').onclick=play;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('reset').onclick=()=>{base=0;build();jump(0)};
+$('seek').oninput=$('seek2').oninput=e=>jump(+e.target.value);
+$('return').onclick=()=>{if(mode==='close'){base=0;build();jump(0,true)}else jump(84,true)};
+$('dismiss').onclick=()=>jump(77,true);
+$('scenario').onchange=e=>{
+ mode=e.target.value;stopPlayback();build();seek(61,null,true)
+};
+window.addEventListener('resize',fit);
+build();seek(36,null,true)
+
+</script>
+</body></html>
