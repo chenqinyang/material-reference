@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy Test Plus · Test cases</title>
+<style>
+:root{--red:#db0011;--wine:#a5000e;--nav:#081c26;--line:#d9dce0;--soft:#f4f5f6;--back:#eef0f2;--muted:#555f67;--teal:#007d76}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:#191c21;font:1rem/1.45 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:transparent;border:0;padding:0}
+button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:2px solid #196493;outline-offset:2px}
+input,textarea,select,.tokens{min-width:0;border:1px solid #aaafb4;background:white;width:100%;padding:9px 12px;min-height:42px}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 2.5L7 7.5L12 2.5' fill='none' stroke='%23252b31' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px}
+select:disabled{background-color:#f0f1f3;color:#575e63;opacity:1}
+input[type=checkbox]{width:17px;min-height:17px;accent-color:var(--red)}
+textarea{resize:vertical;display:block}
+::placeholder{color:#60666c}
+input:focus,textarea:focus,select:focus,.tokens:focus-within{outline:none;border-color:#252c32;box-shadow:0 0 0 1px #252c32}
+[hidden]{display:none!important}
+.row,.btn,.square,.brand,.top,nav,.tabs,.tokens,.chip,.status{display:flex;align-items:center;gap:10px}
+.wrap{flex-wrap:wrap}.push{margin-left:auto}.grow{flex:1;min-width:0}.muted,small{font-size:.8125rem;color:var(--muted)}small{display:block;margin-top:2px}
+.btn,.square{justify-content:center;display:inline-flex;font-weight:bold;gap:6px;border:1px solid #626970;padding:9px 16px;min-height:42px;background:white;white-space:nowrap}
+.btn.small{font-size:.8125rem;padding:6px 10px;min-height:34px}
+.square{padding:0;width:34px;min-height:34px;flex-shrink:0}
+.btn:hover:not(:disabled),.square:hover:not(:disabled),.chip:hover{background:#f4f5f6;border-color:#252525}
+.btn.primary{background:var(--red);border-color:var(--red);color:white}
+.btn.primary:hover:not(:disabled){background:#b7000f;border-color:#b7000f}
+.remove{color:var(--wine);border-color:#c28c91}
+.ico{display:inline-block;vertical-align:middle;flex:none}
+.top{background:#fff;padding:0 28px;height:66px}
+.brand{gap:12px}.brand b{font-size:1.1875rem;letter-spacing:.025em}.by{border-left:1px solid #c7cacf;padding-left:12px;line-height:1.15}
+.user{font-size:.875rem;font-weight:bold}
+.user span{border:1px solid #d0d3d5;padding:5px;background:#f6f7f8}
+nav{padding:0 28px;background:var(--nav);gap:4px;color:white;box-shadow:0 3px 6px #0002;position:relative;z-index:2}
+nav>button{height:48px;white-space:nowrap;color:#e6e9ea;padding:3px 17px 0;border-bottom:3px solid transparent}
+nav button:hover,nav button.on{background:#132b37;color:#fff}
+nav button.on{border-color:var(--red);font-weight:bold}
+main,.dialog,.drawer{font-size:.875rem}
+.limit{width:min(1180px,calc(100% - 60px));margin-inline:auto}
+.hero,.detail{background:#fff;border-bottom:1px solid var(--line)}
+.hero .limit{display:flex;align-items:flex-end;gap:18px;justify-content:space-between;padding:30px 0}
+.hero.edit .limit{align-items:center}
+.eyebrow,th{font-weight:bold;font-size:.75rem;text-transform:uppercase;letter-spacing:.09em}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:500;line-height:1.25}
+h1{font-size:1.875rem;margin:8px 0 10px}h2{font-size:1.1875rem}h3{font-size:1.0625rem}
+.content{padding:24px 0 44px}
+.panel{background:white;border:1px solid var(--line);min-width:0}
+.panel+.panel{margin-top:20px}
+.panel.library{min-height:calc(100vh - 324px)}
+.pad{padding:20px}.bar{padding:16px 20px;border-bottom:1px solid var(--line);min-height:60px}
+.search{position:relative;display:block;width:242px}
+.search input{padding-left:36px}
+.search svg{position:absolute;top:50%;transform:translateY(-50%);left:12px}
+.filter{width:170px}
+.labelrow{display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;margin-top:14px}
+.labelrow>b{padding-top:10px;font-size:.8125rem}
+.tokens{padding:4px 10px;gap:5px;flex-wrap:wrap;cursor:text}
+.tokens input{flex:1;border:0;min-height:32px;padding:3px 2px;min-width:130px;box-shadow:none}
+.tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;padding:2px 7px;background:#e8edf3;border:1px solid transparent;font-size:.75rem;font-weight:bold;line-height:1.35;gap:6px;max-width:100%;overflow-wrap:anywhere}
+.c1{background:#efeaf5}.c2{background:#e4f1e9}.c3{background:#eef0f2}
+.addtag{border:1px dashed #7b8086;padding:3px 8px;font-weight:bold;font-size:.75rem}
+.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;font-size:.875rem;min-width:870px}
+th{background:var(--soft);font-size:.75rem;letter-spacing:.055em;padding:14px 18px;line-height:1.3}
+td,th{border-bottom:1px solid #e1e3e6;vertical-align:middle}
+td{padding:14px 18px;overflow-wrap:anywhere}
+td small{font-size:.75rem}
+.library table{table-layout:fixed;min-width:1080px}
+.library td{padding-block:13px}
+.library .chip{font-size:.72rem;padding-inline:5px}
+.clickable{cursor:pointer}.clickable:hover,.clickable:focus-within,tbody tr:hover{background:#f7f9fa}
+.case-title{font-weight:bold;text-align:left}
+.status{display:inline-flex;gap:7px;white-space:nowrap;font-weight:bold;font-size:.8125rem}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#848b90}
+.Passed:before{background:var(--teal)}.Failed:before{background:var(--red)}.Warning:before{background:#b16d00}
+.empty{text-align:center;color:var(--muted);padding:42px 16px}
+.link{text-decoration:underline;text-underline-offset:2px;color:#770711;text-align:left;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{padding:18px;font-size:.8125rem}.stat strong{display:block;font-size:1.625rem;margin:10px 0 5px;font-weight:500}
+.tabs{gap:28px;border-bottom:1px solid var(--line);margin:20px 0 18px;overflow:auto}
+.tabs button{white-space:nowrap;padding:4px 0 13px;border-bottom:3px solid transparent}
+.tabs button.on{border-color:var(--red);font-weight:bold}.tabs button:hover{color:var(--wine)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:block;min-width:0}
+.field>span:first-child{display:block;font-weight:bold;font-size:.8125rem;margin:0 0 7px}
+.full{grid-column:1/-1}
+.order{display:flex;align-items:center;gap:4px;font-weight:bold;font-size:.75rem}
+.order .square{width:24px;min-height:26px;border-color:#cbd0d4}.order b{margin-right:5px}
+.suiteedit td,.suiteedit th{padding:13px 15px}
+.bottom{position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:14px 0;box-shadow:0 -4px 14px #16233309}
+.suiteedit{padding-bottom:38px}
+.detail{padding:20px 30px 0}
+.detail h1{margin:8px 0;font-size:1.8125rem}
+.detail .tabs{margin:14px 0 0;border:0}
+.detail .tags{margin-top:12px}
+.detail .actions{align-self:flex-end}
+.crumb{font-size:.8125rem;gap:8px;color:#444d56}
+.crumb button:hover{text-decoration:underline}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,17vw,394px);align-items:start;min-height:calc(100vh - 320px);background:radial-gradient(#d6dade .9px,transparent 1px) 0 0/16px 16px,#f6f7f8}
+.canvas{text-align:center;padding:30px 20px 50px;min-width:0}
+.canvas h2{font-size:1.375rem;margin:3px 0 7px}
+.canvas p{color:var(--muted)}
+.flow{margin:20px auto 0;width:min(100%,560px)}
+.start{background:#17191c;color:white;font-size:.75rem;font-weight:bold;display:inline-block;padding:7px 16px}
+.gap{height:30px;display:grid;place-items:center;background:linear-gradient(#848a8e,#848a8e) center/1px 100% no-repeat}
+.gap button,.plus{border:1px solid var(--red);background:white;color:var(--red);border-radius:50%;width:26px;height:26px;font-size:1.125rem;display:grid;place-content:center}
+.gap button{opacity:0}.gap:hover button,.gap button:focus{opacity:1}.plus{width:38px;height:38px;margin:auto;font-size:1.5rem}
+.step{background:white;border:1px solid #bdc3c8;box-shadow:0 3px 7px #0000000e;padding:14px 16px;text-align:left;cursor:pointer;position:relative}
+.step.chosen{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 3px 9px #0001}
+.step:hover{border-color:#9d000e}.number,.actionicon{display:grid;place-items:center;width:27px;height:28px;background:#f0f2f4;font-weight:bold;font-size:.8125rem}
+.actionicon{background:#fff1f2;color:var(--wine)}
+.step b{display:block;overflow-wrap:anywhere}.step small{margin:0;font-size:.75rem}
+.grip{color:#858d95;cursor:grab;touch-action:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.fields>div{background:#f5f6f7;min-width:0;padding:6px 8px;font: .75rem/1.4 Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.fields span{display:block;font: .7rem Arial;color:#62686e;margin-bottom:3px;text-transform:uppercase}
+.drop{box-shadow:inset 0 -3px var(--red)}.drag{opacity:.45}
+.properties{background:white;border-left:1px solid var(--line);position:sticky;top:0;min-height:100%;align-self:stretch}
+.propinner{position:sticky;top:0;max-height:100vh;overflow:auto}
+.properties .bar{font-weight:bold}
+.properties .pad{padding:18px}
+.hint{background:#edf4fa;border-left:3px solid #577d9b;font-size:.8125rem;padding:10px 12px;margin-bottom:16px}
+.properties .field{margin-bottom:15px}.properties .grid{gap:10px}.properties .btn{width:100%}
+.target select{width:34%;flex:none}.target{gap:0}.target input{border-left:0}
+pre{padding:20px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#14232b;color:#e2f3f3;margin:0;font: .875rem/1.6 Menlo,monospace}
+dialog{padding:0;width:min(610px,94vw);border:0;color:inherit;max-height:92dvh;box-shadow:0 18px 64px #0003}
+dialog::backdrop{background:#07141f66}
+dialog .bar{position:sticky;top:0;background:white;z-index:1}
+dialog footer{justify-content:flex-end;padding:15px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff}
+.option{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.option:hover{background:var(--soft)}
+#error{color:var(--wine);padding:0 20px 12px}
+#toast{position:fixed;z-index:12;background:var(--nav);color:white;bottom:22px;left:50%;transform:translateX(-50%);padding:12px 20px;box-shadow:0 3px 14px #0002;max-width:90vw;width:max-content;font-size:.875rem}
+@container workspace (max-width:1030px){.limit{width:calc(100% - 32px)}.top,nav{padding:0 16px}nav{overflow:auto}nav>button{padding-inline:11px;font-size:.9rem}.filters{width:100%;margin:4px 0 0}.filters .search{flex:1}.actions{margin:10px 0}.detail{padding:15px 16px 0}.labelrow{grid-template-columns:1fr;gap:6px;margin-top:4px}}
+@container workspace (max-width:760px){.workspace{display:block}.properties{position:static;border-top:1px solid var(--line)}.propinner{max-height:none}.canvas{padding:22px 12px}.top{height:58px}.by{display:none}.brand b{font-size:1rem}nav .ai{position:sticky;right:0;box-shadow:0 0 0 6px var(--nav)}nav{padding-right:9px}.hero .limit{align-items:flex-start;flex-direction:column;padding:20px 0}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:1.125rem}.filters .search{flex-basis:100%}.filter{flex:1;width:auto}.filters{flex-wrap:wrap}.bottom .muted{display:none}.grid{grid-template-columns:1fr}.properties .grid{grid-template-columns:1fr 1fr}.pad,.bar{padding:14px}.tabs{gap:20px}.btn{padding:8px 10px}.fields{gap:5px}.actions{gap:6px}.detail h1,h1{font-size:1.5rem}.step{padding:10px}.labelrow{display:block}.tokens{margin-top:6px}.suiteedit .search{flex-basis:100%}}
+
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button,.toggle{border:1px solid #abb2b7;background:white;color:#343e44;padding:7px 12px;font-size:.8125rem;font-weight:600}
+.choices button.on,.toggle.on{background:var(--nav);border-color:var(--nav);color:white}
+.choices button:hover:not(.on),.toggle:hover:not(.on){background:var(--soft)}
+.switcher{background:#f8f9fa;border-bottom:1px solid var(--line);padding:12px 20px}
+.wide{width:min(960px,96vw)}
+.pickrow{display:flex;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);background:white}
+.pickrow:hover{background:#f9fafb}
+.pickrow b{overflow-wrap:anywhere}
+.pickrow .tags{margin-top:6px}
+.pickrow.selected{background:#f1f7f8}
+.picks{max-height:44vh;overflow:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.split>section{min-width:0}.split>section+section{border-left:1px solid var(--line)}
+.split .picks{max-height:520px}
+.pickhead{padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+.filters2{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;gap:10px}
+.filters2 .search{width:100%}
+.querybox{background:#f7f9fa;border-bottom:1px solid var(--line)}
+.review{padding:12px 18px;background:#edf6f4;border-left:3px solid var(--teal)}
+.formnote{color:#9d000e;font-weight:bold}
+@container workspace (max-width:850px){.split,.filters2{grid-template-columns:1fr}.split>section+section{border:0;border-top:1px solid var(--line)}.pickrow{flex-wrap:wrap;padding:12px}.pickrow .grow{min-width:140px}.pickrow .tags{max-width:100%}.switcher{padding:12px}.choices button{flex:1}.pickrow .status{font-size:.75rem}}
+.stats .panel{margin:0}.split .search{width:100%}.split .picks{scrollbar-gutter:stable}.suiteedit table{min-width:1010px}.panel.library .bar{padding:20px}.props .grid{grid-template-columns:1fr 1fr}.case-title:hover{text-decoration:underline}
+.stats .stat{min-width:0}
+.suiteedit .filter{flex:none}
+.split .pickrow .grow,.pickrow label{min-width:0}
+.split .pickrow .tags{gap:3px}
+.pickrow input[type=checkbox]{flex:none}
+.split .order{flex-wrap:wrap}
+.split .pickrow{gap:8px}
+.suiteedit .search.grow{width:auto}
+.bar>.search.grow input{min-width:0}
+.pickrow:has(input:focus-visible){outline:2px solid #196493;outline-offset:-2px}
+@container workspace (max-width:1120px){
+ .library table,.suiteedit table{min-width:960px}
+ .library td,.library th,.suiteedit td,.suiteedit th{padding-inline:10px}
+ .library td:last-child{padding:0}
+}
+@container workspace (max-width:760px){
+ .library table,.suiteedit table,table{min-width:0;table-layout:auto}
+ table,tbody,tr,td{display:block}
+ colgroup,thead{display:none}
+ td,.suiteedit td,.library td{border:0;padding:4px 0}
+ tbody tr{position:relative;border-bottom:1px solid var(--line);padding:10px 16px}
+ .library td:last-child{position:absolute;top:12px;right:10px}
+ .library td:first-child{padding-right:18px}
+ .library td:nth-child(4):after{content:' steps'}
+ .library td:nth-child(n+4):not(:last-child){display:inline-block;margin-right:14px}
+ .suiteedit td:last-child{position:absolute;top:7px;right:14px}
+ .suiteedit td.empty{position:static}
+ .suiteedit .bar>.search.grow{flex-basis:100%}
+ .bottom .row{gap:6px;font-size:.8rem}
+ .stats .stat{font-size:.75rem;padding:10px 6px}
+}
+
+.reviewHead .limit{display:block;padding:24px 0 0}
+.reviewHead h1{margin:5px 0;font-size:1.75rem}
+.designnav{margin-top:21px;justify-content:space-between}
+.designnav .choices{gap:22px}
+.designnav .choices button{background:transparent;color:#4d5660;border:0;border-bottom:3px solid transparent;padding:12px 2px;font-size:.9rem;white-space:nowrap}
+.designnav .choices button.on{color:#111;border-color:var(--red)}
+.designnav .choices button:hover{color:var(--wine);background:white}
+.oldModes{width:166px;min-height:34px;padding-block:6px;font-size:.8125rem}
+.modern{padding-top:18px}
+.settings summary{padding:16px 20px;cursor:pointer;font-weight:bold}
+.settings[open] summary{border-bottom:1px solid var(--line)}
+.settings summary span{float:right;font-weight:normal}
+.modern .panel+.panel{margin-top:16px}
+.modern #composer>.bar{background:var(--nav);color:#fff}
+.modern #total{color:#dee7ee}
+.modern #caseButtons button{color:white;background:transparent;border-color:#92a1ab}
+.modern .caseSearch{padding:18px 20px}
+.caseSearch #resetSearch{font-size:.8rem;padding-top:4px}
+.membership{background:#f7f8f9;min-height:54px;padding:10px 20px;border-bottom:1px solid var(--line)}
+#membership>button{font-weight:600;padding:6px 12px;font-size:.8125rem;border:1px solid transparent}
+#membership>button span{margin-left:6px;color:var(--muted)}
+#membership>button.on{background:white;border:1px solid #aeb5bc;box-shadow:0 1px 2px #0001}
+.modern .matrix{min-width:920px}
+.modern .matrix td,.modern .matrix th{padding:12px 14px}
+.memberRow{background:#f6faf9;box-shadow:inset 3px 0 var(--teal)}
+.libraryInvite{padding:18px 20px;border-bottom:1px solid var(--line)}
+.insertLayout{display:grid;grid-template-columns:39% minmax(0,1fr);align-items:start}
+.sequence{background:#f5f6f7;padding:20px;border-right:1px solid var(--line);align-self:stretch}
+.sequenceRow{padding:13px 10px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 3px #07141f09}
+.sequenceRow b{overflow-wrap:anywhere}
+.sequenceRow .order{flex-direction:column;gap:2px}
+.sequenceRow .order b{margin:0}
+.sequenceRow .order button{min-height:20px}
+.point{width:100%;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:5px;font-size:.8125rem;color:var(--muted);padding:6px;margin:4px 0;border:1px solid transparent}
+.point:before,.point:after{content:'';flex:1;border-top:1px dashed #b5bdc4}
+.point.current,.point:hover{background:#fff4f5;border-color:#e8a2aa;color:var(--wine)}
+.insertNotice{padding:11px 20px;background:#edf4fa;border-left:3px solid #577d9b}
+.insertSearch .filters{width:100%;margin:0;flex-wrap:wrap}
+.insertSearch .filters .search{flex:1;min-width:175px}
+.insertSearch .labelrow{display:block;margin-top:12px}
+.insertSearch .tokens{margin-top:6px}
+.insertSearch .pickrow{padding:16px 20px}
+.batchPanel input[type=checkbox]{cursor:pointer}
+#batchRows .link{font-size:.8125rem;margin-top:4px}
+#batchRows small,.insertSearch small{margin-bottom:3px}
+@container workspace (max-width:940px){
+ .insertLayout{grid-template-columns:1fr}
+ .sequence{border-right:0;border-bottom:1px solid var(--line)}
+ .sequenceRow .order{flex-direction:row}
+ .sequenceRow .order b{margin-right:5px}
+ .sequenceRow .order button{min-height:26px}
+ .designnav .choices{gap:10px;flex-wrap:wrap}
+ .designnav{padding-bottom:8px}
+}
+@container workspace (max-width:760px){
+ .modern .matrix{min-width:0}
+ .modern .matrix td{padding:4px 0}
+ .modern .matrix td.empty{position:static}
+ .modern .matrix td:nth-child(4):not(.empty):after{content:" steps"}
+ .modern .batchPanel .matrix td:nth-child(4):not(.empty):after{content:""}
+ .batchPanel .matrix td:nth-child(5):after{content:" steps"}
+ .batchPanel .matrix td:first-child:not(.empty){float:right}
+ .settings summary span{float:none;display:block}
+ .designnav .choices button{padding:8px 0;font-size:.8125rem}
+ .insertSearch .filters .search{flex-basis:100%}
+ .modern #scope{display:none}
+ .membership{gap:6px;padding:10px}
+ #membership>button{padding-inline:5px}
+ .modern .caseSearch{padding:14px}
+ .reviewHead .limit>.row{align-items:start}
+ .reviewHead .grow{flex-basis:100%}
+ .bottom .row{flex-wrap:wrap}
+}
+
+
+/* Suite execution report */
+.runHead .limit{align-items:center}
+.runHead h1{font-size:1.75rem;margin:6px 0}
+.runHead .eyebrow{color:var(--muted)}
+.runMeta{gap:8px 18px;flex-wrap:wrap;color:var(--muted);font-size:.875rem}
+.runMeta b{color:#191c21;font-family:ui-monospace,monospace}
+.runSummary{display:grid;grid-template-columns:1fr 1.42fr 1.42fr;background:white;border:1px solid var(--line)}
+.runSummary>div{padding:20px 22px;min-width:0}
+.runSummary>div+div{border-left:1px solid var(--line)}
+.runSummary .verdict{background:var(--nav);color:white}
+.verdict .status{font-size:1.6rem;display:flex;margin:7px 0}
+.verdict .status:before{width:12px;height:12px}
+.verdict .Passed:before{background:#42d9b0}.verdict .Failed:before{background:#ff5563}.verdict .Warning:before{background:#ffc557}
+.verdict small{color:#d3e2e9}
+.runSummary h3{font-weight:bold;font-size:.9375rem}
+.runTotal{font-size:1.25rem;font-weight:bold;font-variant-numeric:tabular-nums}
+.runBar{display:flex;height:8px;gap:2px;margin:15px 0}
+.runBar i{display:block;background:var(--teal)}
+.runBar .Failed{background:var(--red)}.runBar .Warning{background:#c68209}.runBar .Skipped{background:#979fa5}
+.runLegend{gap:5px 16px;flex-wrap:wrap}
+.runLegend .status{font-weight:400}
+.runTools{padding:22px 0 14px}
+.runGrid{display:grid;grid-template-columns:minmax(245px,28%) minmax(0,1fr);gap:16px;align-items:start}
+.runNav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.runNav button{display:block;text-align:left;width:100%;padding:15px 16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.runNav button:hover,.runNav button.on{box-shadow:inset 3px 0 var(--red);background:#f6f8fa}
+.runNav button b{display:block;margin-top:6px}
+.runNav button .row{font-size:.8125rem}
+.runCase{scroll-margin-top:12px}
+.runCase summary{padding:15px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;list-style:none}
+.runCase summary::-webkit-details-marker{display:none}
+.runCase summary:hover{background:#f9fafb}
+.runCase summary .ico{transition:transform .15s}
+.runCase[open] summary .ico{transform:rotate(180deg)}
+.runCase summary b{overflow-wrap:anywhere;font-size:1rem}
+.runCase table{min-width:0;table-layout:fixed}
+.runCase th,.runCase td{padding:11px 14px}
+.runCase tr:last-child td{border-bottom:none}
+.runCase .stepIssue{background:#fffbef}.runCase .stepError{background:#fff4f5}
+.runCase code{display:block;overflow-wrap:anywhere;color:var(--muted);font-size:.8125rem}
+.runCase .diagnostic{margin-top:5px;color:#825103}.stepError .diagnostic{color:var(--wine)}
+.runNote{padding-top:14px}
+@container workspace (max-width:970px){
+ .runGrid{grid-template-columns:1fr}.runNav{position:static;max-height:265px}
+ .runSummary>div{padding:14px}
+}
+@container workspace (max-width:760px){
+ .runSummary{grid-template-columns:1fr}.runSummary>div+div{border:0;border-top:1px solid var(--line)}
+ .runHead .limit{align-items:start}.runTools .push{margin-left:0}
+ .runCase tbody tr{display:grid;grid-template-columns:30px 1fr auto;align-items:start;gap:4px}
+ .runCase td{padding:0}.runCase td:first-child{grid-row:span 2}
+ .runCase td:nth-child(3){grid-column:2;grid-row:2;color:var(--muted)}
+ .runCase td:nth-child(4){grid-column:3;grid-row:2;text-align:right}
+ .runCase td:last-child{grid-row:1;grid-column:3;text-align:right}
+ .runCase summary{padding:12px;flex-wrap:wrap;gap:8px}
+}
+/* Run evidence */
+.caseActions{flex-shrink:0}
+.caseSummary{grid-template-columns:1fr 2fr;margin-bottom:20px}
+#singleCase summary{padding:16px 20px;justify-content:space-between}
+#singleCase summary h2{font-size:1.125rem}
+#singleCase .evContent{max-width:1020px;margin-inline:auto}
+.evContent{scroll-margin-block:70px 84px}
+@container workspace (max-width:760px){
+ .caseSummary{grid-template-columns:1fr}
+ .caseActions{flex-shrink:1}
+ #singleCase summary{padding:14px}
+}
+.evShot,.evButton{display:inline-flex;align-items:center;gap:6px;font-weight:bold;font-size:.8125rem}
+.evShot{float:right;padding:4px 6px;color:var(--muted);margin-left:6px}
+.evShot:hover,.evShot[aria-pressed=true],.evButton:hover{color:var(--wine);background:#fff0f1}
+.runCase tr.focusStep{box-shadow:inset 3px 0 var(--red)}
+.evidence{border-top:1px solid var(--line);scroll-margin:70px 0}
+.evHead{padding:0 18px;gap:22px;flex-wrap:wrap;background:#f8f9fa;min-height:52px}
+.evHead h3{font-size:1rem;font-weight:bold}
+.evTabs{gap:18px}
+.evTabs button{border-block:3px solid transparent;min-height:52px}
+.evTabs button[aria-pressed=true]{border-bottom-color:var(--red);color:var(--wine)}
+.evFold{margin-left:auto;padding:7px}
+.evFold[aria-expanded=true] svg{transform:rotate(180deg)}
+.evContent{padding:16px 18px;border-top:1px solid var(--line)}
+.evTools{margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.evTools select{flex:1;min-width:min(220px,100%);min-height:35px;padding:6px 8px;text-overflow:ellipsis}
+.evTools .square{min-height:34px;height:35px;width:35px;padding:0}
+.evMedia{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #c2cbd0;background:#102733}
+.evFoot{margin-top:10px;gap:5px 12px;flex-wrap:wrap;font-size:.8125rem;color:var(--muted)}
+.evConsole{max-height:320px;overflow:auto;background:var(--nav);color:#ecf5f7;font: .8125rem/1.65 ui-monospace,monospace;padding:14px}
+.evConsole div{display:grid;grid-template-columns:10ch 7ch 1fr;gap:10px;overflow-wrap:anywhere;padding-block:4px;border-bottom:1px solid #ffffff16}
+.evConsole time{color:#aec2cf}.evConsole b{color:#65dbc9}.evConsole .warn b{color:#ffd272}.evConsole .error b{color:#ff949c}
+.evPlayer{padding:6px 12px;background:var(--nav);color:white;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.evPlayer input{padding:0;accent-color:#ff4757;flex:1;min-height:30px}
+.evPlayer button{min-width:46px;font-weight:bold}
+.evEmpty{padding:16px 18px;background:#f8f9fa;border-top:1px solid var(--line)}
+@container workspace (max-width:760px){
+ .evHead{gap:0;padding:0 12px}.evFold{margin-block:5px}.evTabs{order:3;justify-content:space-between;gap:6px;width:100%}
+ .evTabs button{min-height:40px;font-size:.75rem;gap:4px}
+ .evContent{padding:12px}.evTools select{flex-basis:100%;order:-1}.evConsole div{grid-template-columns:10ch 1fr;gap:2px 6px}.evConsole span{grid-column:1/-1}
+ .evFoot .push{margin-left:0}.evShot{float:none;display:flex;margin:2px 0 0;padding:3px 0}
+ .evShot:after{content:"Screenshot";font-size:.75rem}
+ .evHead h3{padding:9px 0}
+}
+@media(max-width:1030px){.top,nav{padding:0 16px}nav{overflow:auto}nav>button{padding-inline:11px;font-size:.9rem}}
+@media(max-width:760px){.top{height:58px}.by{display:none}.brand b{font-size:1rem}nav .ai{position:sticky;right:0;box-shadow:0 0 0 6px var(--nav)}nav{padding-right:9px}.dialog .grid{grid-template-columns:1fr}.dialog .pad,.dialog .bar{padding:14px}.dialog .btn{padding:8px 10px}}
+/* Easy Test Assistant */
+nav .ai{height:34px;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;flex:none;color:#fff;background:#19333f;border:1px solid #70838c;border-radius:5px;font-weight:bold;font-size:.875rem}
+nav .ai:hover{background:#2c4653;color:white;border-color:#fff}
+nav .ai .ico{color:#fff}
+/* The application and assistant share the same header and have separate scroll areas. */
+#main{container:workspace / inline-size;min-width:0;min-height:0}
+body.docked{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.docked #workbench{display:grid;min-height:0;min-width:0;grid-template-columns:minmax(0,1fr) 8px var(--dock-size,380px);grid-template-rows:minmax(0,1fr)}
+.docked #main{overflow:auto;overscroll-behavior:contain}
+.docked .propinner{max-height:calc(100dvh - 114px)}
+.docked .panel.library{min-height:0}
+.docked nav .ai{color:#fff;background:#28424d;border-color:#7e98a3}
+.docked nav .ai .ico{color:#ffabb0}
+.docked #toast{left:calc((100% - var(--dock-size,380px))/2);max-width:calc(100% - var(--dock-size,380px) - 24px)}
+#dockGrip{position:relative;cursor:col-resize;touch-action:none;background:#e5e9ec;border-inline:1px solid #d3dade;display:grid;place-items:center;outline-offset:-2px}
+#dockGrip::before{content:"";width:2px;height:40px;background:#9caab2;border-radius:4px}
+#dockGrip:hover,#dockGrip:focus-visible,#dockGrip.dragging{background:#cad6dc}
+#dockGrip:hover::before,#dockGrip.dragging::before{background:var(--wine)}
+#assistant{--gutter:18px;--ink:#142630;--sub:#52636b;display:flex;flex-direction:column;min-width:0;min-height:0;background:#f7f9fa;color:var(--ink);overflow:hidden;container:assistant / inline-size}
+#assistant .aiHeader{background:#fff;color:var(--ink);padding:0 var(--gutter);min-height:60px;flex:none;gap:4px;border-bottom:1px solid var(--line)}
+.aiMark{display:grid;place-items:center;color:var(--red);margin-right:5px}
+.aiHeader h2{font-size:1.05rem;font-weight:bold}
+.aiHeader button{display:inline-grid;place-content:center;color:#364b57;width:32px;height:32px;flex:none;border-radius:4px}
+.aiHeader button:hover{background:#edf1f4;color:#111}
+.aiHeader .aiNew{display:flex;align-items:center;gap:4px;font-size:.8125rem;width:auto;padding:0 7px}
+.aiHeader .aiClose{margin-right:-7px}
+#assistant .chat{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-top:14px}
+.aiIntro{padding:25px var(--gutter) 21px;position:relative;isolation:isolate;background:linear-gradient(116deg,#fff,#edf4f7);border-bottom:1px solid #e2e8eb}
+.aiIntro h3{font-size:1.375rem;letter-spacing:-.025em;line-height:1.18;font-weight:600;max-width:68%}
+.aiIntro h3 span{display:block;color:var(--sub);font-size:.875rem;margin-bottom:6px;letter-spacing:0;font-weight:400}
+.aiIntro p{max-width:67%;margin-top:10px;color:var(--sub);font-size:.8125rem;line-height:1.5}
+.aiArt{width:32%;max-width:151px;position:absolute;top:50%;right:3%;transform:translateY(-50%);z-index:-1}
+.aiHome{padding:22px var(--gutter) 16px}
+.aiHome .eyebrow{color:var(--sub);letter-spacing:.08em;margin:0 0 11px;font-size:.7rem}
+#aiSuggestions:has(.aiSuggest){background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.aiSuggest{width:100%;display:flex;align-items:center;text-align:left;gap:11px;padding:14px 12px;background:white;line-height:1.35;overflow-wrap:anywhere;outline-offset:-3px}
+.aiSuggest+.aiSuggest{border-top:1px solid #e4e8eb}
+.aiSuggest:hover,.aiMore:hover{background:#f5f8fa;box-shadow:inset 3px 0 var(--red)}
+.aiSuggest strong{display:block;font-size:.875rem}
+.aiSuggest small{color:var(--sub);margin-top:3px;font-size:.775rem}
+.aiSuggest>.ico{color:#647888}
+.aiSymbol{display:grid;place-items:center;flex:none;background:#e8f1fa;color:#1a587f;border-radius:6px;width:32px;height:32px}
+.aiSymbol.issue{color:#a12432;background:#ffeded}
+.aiSymbol.play{color:#006e66;background:#e1f5f1}
+.aiSymbol.steps{color:#574183;background:#f0ebfa}
+.aiBottom{background:white;padding:14px var(--gutter) max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none}
+.aiForm{border:1px solid #aeb9bf;padding:11px 10px 9px 12px;border-radius:8px}
+.aiForm:focus-within{border-color:#365463;box-shadow:0 0 0 1px #365463}
+#question{border:none;padding:0;resize:none;min-height:40px;max-height:104px;font-size:.875rem;line-height:1.45;box-shadow:none;color:var(--ink);outline:none}
+.aiForm .row{gap:7px}
+.aiScope{display:flex;align-items:center;gap:5px;padding-left:9px;min-width:0;border-radius:4px;background:#eff3f5;color:#324955;max-width:78%}
+#aiTeam{font-weight:600;background-color:transparent;border:0;font-size:.775rem;padding:5px 29px 5px 0;min-height:31px;background-position:right 9px center;text-overflow:ellipsis;cursor:pointer}
+.aiSend{width:34px;height:34px;background:var(--red);color:white;display:grid;place-items:center;border-radius:5px;flex:none}
+.aiSend:hover{background:var(--wine)}
+.aiSend:disabled{opacity:1;background:#e3e9ed;color:#657987}
+.aiFoot{font-size:.72rem;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;color:var(--sub)}
+.aiThread{padding:0 var(--gutter) 18px;overflow-wrap:anywhere}
+.aiTurn{padding-top:22px}
+.aiMine{white-space:pre-wrap;width:fit-content;max-width:88%;background:#eaf0f4;color:#102733;border-radius:14px 14px 2px 14px;margin-left:auto;padding:11px 15px;line-height:1.5}
+.aiReply{margin:19px 0 8px;font-size:.8125rem;gap:7px;font-weight:bold}
+.aiReply .ico{color:var(--red)}
+.aiReply small{margin:0;font-weight:400;font-size:.75rem}
+.aiLead{font-size:.9375rem;line-height:1.55}
+.aiCard{border:1px solid #d6dfe4;border-radius:10px;padding:14px 16px;margin-top:12px;background:#fff;box-shadow:0 2px 5px #14273407}
+.aiCard .aiId{font:600 .8125rem ui-monospace,monospace;color:#465e6d}
+.aiCard h3{font-weight:bold;font-size:1rem;margin:7px 0 5px}
+.aiCard .tags{margin-top:10px}
+.aiCard .chip{border-radius:4px;font-weight:500}
+.aiCard details{margin-top:12px;padding:10px 0 0;border-top:1px solid #e0e6ea}
+.aiCard summary{cursor:pointer;font-weight:bold;font-size:.8125rem}
+.aiCard p{margin-top:8px;color:#465864;line-height:1.5}
+.aiCard ol{padding:0;list-style:none;margin:12px 0 0}
+.aiCard li{display:flex;align-items:baseline;gap:10px;margin-top:9px}
+.aiCard li .number{width:23px;height:23px;flex:none;border-radius:50%;font-size:.75rem}
+.aiCard li small{font-size:.75rem}
+.aiCard .aiDiagnosis{background:#fff4ef;border-left:3px solid #cc5203;font-size:.8125rem;padding:8px 10px}
+.aiButtons{margin-top:14px;gap:8px;flex-wrap:wrap}
+.aiButtons .btn{border-radius:6px;font-size:.8125rem}
+.aiButtons .btn:not(.primary){border-color:#9aacb7}
+.aiMore{border:1px solid #c8d3da;font-size:.8125rem;font-weight:bold;padding:9px 11px;border-radius:7px;margin-top:12px}
+.aiThread .aiTurn+.aiTurn{margin-top:8px}
+@container assistant (max-width:400px){
+ .aiHeader .aiNew span{display:none}
+ .aiHeader .aiNew{width:32px;padding:0}
+ .aiHeader h2{font-size:1rem}
+ .aiIntro h3{font-size:1.25rem}
+ .aiSuggest{padding:11px 10px}
+ .aiCard{padding:12px}
+ .aiButtons .btn{padding:6px 8px}
+}
+@container assistant (min-width:500px){
+ .aiIntro h3{font-size:1.625rem}
+ .aiIntro p{font-size:.9rem}
+ .aiHome,.aiThread,.aiIntro{padding-inline:26px}
+}
+@container workspace (max-width:1150px){
+ .limit{width:calc(100% - 40px)}
+ .hero .limit{padding:24px 0}
+ .hero .limit>div:first-child{min-width:0}
+ .hero h1{font-size:1.625rem}
+ .library table{min-width:0}
+ .library .bar.caseSearch{padding:16px}
+ .library td,.library th{padding-inline:9px}
+ .library th{letter-spacing:.02em}
+ .library th:nth-child(4),.library td:nth-child(4){text-align:center;padding-inline:2px}
+ .library td:last-child{padding:0}
+ .library .status{gap:4px}
+ .detail .actions{flex-wrap:wrap}
+ .filters{flex-wrap:wrap}
+ .filters .search{min-width:160px}
+ .stats{gap:10px}
+ .stat{padding:14px}
+ .runCase td,.runCase th{padding-inline:9px}
+}
+@container workspace (min-width:761px) and (max-width:955px){
+ .library table{font-size:.8125rem}
+ .library .status{font-size:.76rem}
+ .library col:nth-child(1){width:25%!important}
+ .library col:nth-child(2){width:13%!important}
+ .library col:nth-child(3){width:20%!important}
+ .library col:nth-child(5){width:18%!important}
+ .library col:nth-child(6){width:13%!important}
+ .library col:nth-child(7){width:4%!important}
+ .library .chip{font-size:.69rem}
+ .actions{flex-wrap:wrap}
+ .workspace{grid-template-columns:minmax(0,1fr) 300px}
+ .canvas{padding:20px 12px}
+ .step{padding:12px}
+ .step .row{gap:6px}
+ .step .square{width:28px}
+ .modern .matrix,table{min-width:0}
+ .modern .matrix td,.modern .matrix th,td,th{padding:10px 8px}
+ .runCase table{min-width:0}
+ .modern .matrix{table-layout:auto}
+}
+@container workspace (max-width:760px){
+ .detail .actions{flex-wrap:wrap;margin-left:0}
+ .limit{width:calc(100% - 28px)}
+ .hero .limit{padding:18px 0;gap:13px}
+ .library td,.library th,.library td:nth-child(4){padding:4px 0;text-align:left}
+ .library .status{font-size:.8125rem}
+ .library td:last-child{padding:0}
+ .suiteedit .filters .filter{flex:1}
+ .runCase td{padding:0}
+ .evTabs{flex-wrap:wrap}
+ .crumb{flex-wrap:wrap}
+ .caseActions,.detail .actions,.bottom .row,.bar{flex-wrap:wrap}
+}
+@media(max-width:760px){nav .ai span{display:none}nav .ai{padding:0;width:36px}}
+@media(max-width:979px){
+ .docked #workbench{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 9px var(--dock-size,37dvh)}
+ .docked #dockGrip{cursor:row-resize;border:0;border-block:1px solid #d3dade}
+ .docked #dockGrip::before{width:44px;height:2px}
+ .docked #assistant{--gutter:14px}
+ .docked #toast{left:50%;bottom:calc(var(--dock-size,37dvh) + 20px);max-width:90vw}
+ .docked .propinner{max-height:calc(100dvh - 123px - var(--dock-size,37dvh))}
+ #assistant .aiHeader{min-height:43px}
+ #assistant .aiIntro,.aiFoot,.aiHome .eyebrow{display:none}
+ .aiHome{padding-block:9px}
+ #aiSuggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .aiSuggest{gap:7px;padding:10px}
+ .aiSuggest strong{font-size:.8125rem}
+ .aiSuggest small,.aiSuggest>.ico{display:none}
+ .aiSuggest+.aiSuggest{border-top:none}
+ .aiSuggest:nth-child(2n){border-left:1px solid #e4e8eb}
+ .aiSuggest:nth-child(n+3){border-top:1px solid #e4e8eb}
+ .aiSymbol{width:25px;height:25px}
+ .aiSymbol .ico{width:16px}
+ .aiBottom{padding-block:7px max(7px,env(safe-area-inset-bottom))}
+ .aiForm{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px}
+ #question{font-size:1rem;min-height:24px;height:24px;max-height:55px;flex:1;min-width:0}
+ .aiForm .row{max-width:44%}
+ .aiScope{max-width:calc(100% - 42px);padding-left:5px}
+ .aiScope>.ico{display:none}
+ .aiThread{padding-bottom:9px}
+ .aiTurn{padding-top:10px}
+ .aiMine{padding:7px 12px}
+ .aiReply{margin-top:10px}
+ .aiSuggest{min-height:51px}
+}
+@media(max-height:800px) and (min-width:980px){
+ .aiIntro{padding-block:15px}
+ .aiHome{padding-block:14px 8px}
+ .aiSuggest{padding-block:10px}
+ .aiBottom{padding-block:10px}
+ #assistant .aiHeader{min-height:52px}
+ .aiThread:empty{display:none}
+}
+@media(max-height:540px){
+ body.docked{grid-template-rows:auto minmax(0,1fr)}
+ .docked .top{display:none}
+ .docked nav>button{height:40px}
+ #assistant .aiHeader{min-height:36px}
+ .aiBottom{padding-block:4px}
+ .aiFoot{display:none}
+ #question{max-height:36px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span id="logo"></span><b>Easy Test Plus</b><span class="by">by Investment Solution</span></div><div class="row push user"><span id="person"></span>Steven</div></header>
+<nav id="nav" aria-label="Primary"></nav>
+<div id="workbench">
+ <main id="main"></main>
+ <div id="dockGrip" role="separator" aria-label="Resize assistant" aria-controls="assistant" title="Drag to resize · Double-click to reset" tabindex="0" hidden></div>
+ <aside class="drawer" id="assistant" aria-labelledby="assistantTitle" hidden>
+ <header class="aiHeader row">
+  <span class="aiMark" aria-hidden="true"></span><h2 id="assistantTitle">Easy Test Assistant</h2>
+  <button class="aiNew push" data-do="ainew" title="New chat" aria-label="New chat"></button>
+  <button class="aiExpand" data-do="aiexpand" title="Expand assistant" aria-label="Expand assistant"></button>
+  <button class="aiClose" data-do="aiclose" title="Close assistant" aria-label="Close assistant"></button>
+ </header>
+ <div class="chat" id="chat">
+  <div id="aiWelcome">
+   <div class="aiIntro">
+    <h3><span>Hello, Steven</span>What would you like to test?</h3>
+    <p>Find a case, review its steps or simulate a run.</p>
+    <svg class="aiArt" viewBox="0 0 186 173" fill="none" aria-hidden="true">
+     <ellipse cx="94" cy="150" rx="65" ry="8" fill="#e5edf1"/>
+     <circle cx="92" cy="85" r="72" fill="#e5eff4"/>
+     <circle cx="92" cy="85" r="64" stroke="#fff" stroke-dasharray="3 6" stroke-width="2"/>
+     <g transform="rotate(-14 83 88)"><rect x="35" y="36" width="90" height="108" rx="10" fill="#648394"/><rect x="35" y="31" width="90" height="108" rx="10" fill="#aac6d4"/></g>
+     <g transform="rotate(8 98 82)">
+      <rect x="54" y="22" width="94" height="115" rx="11" fill="#c4d6df"/>
+      <rect x="51" y="17" width="94" height="115" rx="11" fill="white" stroke="#c0d3dd" stroke-width="1.5"/>
+      <path d="M51 28q0-11 11-11h72q11 0 11 11v10H51Z" fill="#143545"/>
+      <path d="M63 28h.1m7 0h.1m7 0h.1" stroke="#e6f0f5" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M67 54h45" stroke="#193847" stroke-width="5" stroke-linecap="round"/>
+      <path d="M84 73h43M84 91h36M84 109h25" stroke="#b4cbd5" stroke-linecap="round" stroke-width="5"/>
+      <path d="m65 73 3 3 6-7m-9 22 3 3 6-7m-9 22 3 3 6-7" stroke="#008577" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+     <path d="M109 127a23 23 0 1 1 46 0 23 23 0 0 1-23 23h-23Z" fill="#db0011" stroke="#fff" stroke-width="3"/>
+     <path d="M132 112c2 11 4 13 14 15-10 2-12 4-14 14-2-10-4-12-14-14 11-2 12-4 14-15" fill="white"/>
+     <path d="M31 15c1 10 3 12 12 13-9 1-11 3-12 13-2-10-4-12-13-13 9-1 11-3 13-13" fill="#db0011"/>
+     <path d="M163 60v14m-7-7h14M21 112v9m-4-4h8" stroke="#658698" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+   </div>
+   <div class="aiHome"><h3 class="eyebrow">Suggested questions</h3><div id="aiSuggestions"></div></div>
+  </div>
+  <div class="aiThread" id="aiThread" role="log" aria-label="Messages" aria-live="polite"></div>
+ </div>
+ <div class="aiBottom">
+  <form class="aiForm" id="ask">
+   <textarea id="question" rows="1" maxlength="1200" aria-label="Message Easy Test Assistant" placeholder="Ask about a test case…" required></textarea>
+   <div class="row">
+    <label class="aiScope"><select id="aiTeam" aria-label="Search within team"></select></label>
+    <button class="aiSend push" type="submit" title="Send message" aria-label="Send message" disabled></button>
+   </div>
+  </form>
+  <div class="aiFoot">Local catalogue · Simulated runs</div>
+ </div>
+ </aside>
+</div>
+<dialog id="modal" class="dialog" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+    let cases = [
+      {id:'WEB-1042',team:'Digital Banking',name:'Retail login and account overview',owner:'Alex Morgan',description:'Validate secure login and confirm that all customer accounts are visible on the overview page.',schedule:'Weekdays at 08:30',last:'Passed',labels:['smoke','authentication','critical'],steps:[
+        {type:'url',name:'Open secure banking',target:'https://uat.example.com/login',value:''},
+        {type:'input',name:'Enter user ID',target:'#user-id',value:'qa.user.1042'},
+        {type:'input',name:'Enter password',target:'#password',value:'••••••••••••'},
+        {type:'click',name:'Select log on',target:'button[data-test="logon"]',value:''},
+        {type:'assert',name:'Check account cards',target:'[data-test="account-card"]',value:'At least 2 visible'}],
+        reports:[['29 Aug 2026, 08:31','Passed','42 sec','Chrome 128','Alex Morgan'],['28 Aug 2026, 08:30','Passed','39 sec','Chrome 128','Schedule'],['27 Aug 2026, 08:30','Failed','31 sec','Chrome 128','Schedule'],['26 Aug 2026, 08:30','Passed','41 sec','Chrome 127','Schedule']]},
+      {id:'WEB-1018',team:'Digital Banking',name:'Transfer between own accounts',owner:'Mina Chan',description:'Verify funds can be moved between eligible accounts.',schedule:'Daily at 07:00',last:'Passed',labels:['regression','money-movement','scheduled'],steps:[{type:'url',name:'Open transfers',target:'https://uat.example.com/transfers',value:''},{type:'click',name:'Choose source account',target:'#from-account',value:''},{type:'input',name:'Enter amount',target:'#amount',value:'100.00'},{type:'click',name:'Confirm transfer',target:'button.confirm',value:''},{type:'assert',name:'Check confirmation',target:'.confirmation-banner',value:'Transfer successful'}],reports:[['29 Aug 2026, 07:01','Passed','28 sec','Chrome 128','Schedule'],['28 Aug 2026, 07:01','Passed','29 sec','Chrome 128','Schedule']]},
+      {id:'WEB-997',team:'Digital Banking',name:'Download monthly statement',owner:'Jon Lee',description:'Confirm a user can download the latest PDF statement.',schedule:'Not scheduled',last:'Warning',labels:['regression','documents'],steps:[{type:'url',name:'Open statements',target:'https://uat.example.com/statements',value:''},{type:'click',name:'Pick latest month',target:'.statement:first-child',value:''},{type:'click',name:'Download PDF',target:'button.download',value:''},{type:'assert',name:'Verify download',target:'download',value:'PDF file'}],reports:[['25 Aug 2026, 15:22','Warning','18 sec','Edge 127','Jon Lee']]},
+      {id:'PAY-873',team:'Payments',name:'Card payment journey',owner:'Sofia Wong',description:'Test the standard online card payment flow.',schedule:'Weekdays at 09:00',last:'Passed',labels:['smoke','payments','critical','scheduled'],steps:[{type:'url',name:'Open merchant checkout',target:'https://merchant-uat.example/checkout',value:''},{type:'input',name:'Enter card details',target:'#card-number',value:'Test card token'},{type:'click',name:'Submit payment',target:'#pay-now',value:''},{type:'assert',name:'Check success page',target:'h1',value:'Payment complete'}],reports:[['29 Aug 2026, 09:01','Passed','35 sec','Chrome 128','Schedule']]},
+      {id:'PAY-851',team:'Payments',name:'Declined card handling',owner:'Henry Lam',description:'Check decline messaging and retry options.',schedule:'Weekly (Monday) at 10:00 (Paused)',last:'Failed',labels:['regression','payments','negative-path'],steps:[{type:'url',name:'Open checkout',target:'https://merchant-uat.example/checkout',value:''},{type:'input',name:'Use decline card',target:'#card-number',value:'Decline test token'},{type:'click',name:'Submit payment',target:'#pay-now',value:''},{type:'assert',name:'Check decline message',target:'.error-summary',value:'Payment was declined'}],reports:[['25 Aug 2026, 10:02','Failed','22 sec','Chrome 128','Schedule'],['18 Aug 2026, 10:01','Passed','20 sec','Chrome 127','Schedule']]},
+      {id:'ONB-642',team:'Customer Onboarding',name:'New customer identity check',owner:'Priya Shah',description:'Verify the identity confirmation journey for a new customer.',schedule:'Not scheduled',last:'Passed',labels:['smoke','onboarding','identity'],steps:[{type:'url',name:'Open application',target:'https://onboarding-uat.example/start',value:''},{type:'input',name:'Enter applicant details',target:'#full-name',value:'Test Applicant'},{type:'click',name:'Continue to identity',target:'#continue',value:''},{type:'assert',name:'Check ID upload',target:'#identity-upload',value:'Visible'}],reports:[['23 Aug 2026, 14:10','Passed','51 sec','Chrome 128','Priya Shah']]}
+    ];
+    let teams=[
+      {id:'TEAM-DB',name:'Digital Banking',role:'Team admin',members:12,lead:'Alex Morgan',activity:'Today, 09:12'},
+      {id:'TEAM-PAY',name:'Payments',role:'Team member',members:8,lead:'Sofia Wong',activity:'Today, 08:47'},
+      {id:'TEAM-ONB',name:'Customer Onboarding',role:'Team member',members:9,lead:'Priya Shah',activity:'Yesterday, 16:20'},
+      {id:'TEAM-PLT',name:'Platform QA',role:'Team admin',members:4,lead:'Alex Morgan',activity:'24 Aug 2026'}
+    ];
+
+
+for(const [id,name,owner,url,target,expected,labels,last] of [
+ ['WEB-1053','Reset online banking password','Alex Morgan','/reset','h1','Reset password',['smoke','authentication'],'Passed'],
+ ['WEB-1064','Confirm international transfer','Mina Chan','/international','#receipt','Transfer complete',['regression','money-movement','critical'],'Failed'],
+ ['WEB-1071','View statement history','Jon Lee','/statements','#history','Monthly statements',['smoke','documents'],'Not run']
+]){
+ cases.push({id,name,owner,team:'Digital Banking',labels,last,description:'Check that the page displays '+expected+'.',schedule:'Not scheduled',
+ steps:[{type:'url',name:'Open page',target:'https://uat.example.com'+url,value:''},{type:'assert',name:'Verify content',target,value:expected}],
+ reports:last==='Not run'?[]:[['29 Aug 2026, 11:00',last,'15 sec','Chrome',owner]]})
+}
+
+let suites=[
+ ['Digital banking smoke',0,[0,1,2],'UAT','Chrome','Critical banking journeys for the UAT release.','Weekdays at 08:30'],
+ ['Account services regression',0,[0,1],'SIT','Edge','Login and transfer checks.'],
+ ['Payment gateway regression',1,[3,4],'UAT','Chrome','Payment approval and decline paths.'],
+ ['Onboarding release checks',2,[5],'UAT','Firefox','New applicant identity checks.']
+].map(([name,t,ids,env,browser,description,schedule],i)=>({name,id:'SUITE-'+(201+i),team:teams[t].name,ids:ids.map(n=>cases[n].id),env,browser,description,schedule:schedule||'Manual only',last:'Not run'}))
+let runs=[],sequence=1100
+const storageKey='easy-test-plus-review-v1'
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved)({cases,teams,suites,runs,sequence}=saved)}catch{}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({cases,teams,suites,runs,sequence}));return true}catch{toast('Storage unavailable. Changes apply to this session only.');return false}}
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const copy=x=>JSON.parse(JSON.stringify(x)),find=id=>cases.find(c=>c.id===id)
+const icons={search:'M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',right:'M9 5l7 7-7 7',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',close:'M6 6l12 12M6 18L18 6',play:'M6 3v18l14-9Z',edit:'M4 16l13-13 4 4L8 20l-5 1zM15 5l4 4',clock:'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',user:'M12 11a4 4 0 1 1 0-8 4 4 0 1 1 0 8M4 21a8 7 0 0 1 16 0Z',send:'M12 21V3M5 10l7-7 7 7',plus:'M4 12h16M12 4v16'}
+function icon(n,w=16){return '<svg aria-hidden="true" class="ico" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="'+(n==='user'?'currentColor':'none')+'"><path d="'+icons[n]+'"/></svg>'}
+function logo(w=36){return '<svg aria-hidden="true" class="ico" width="'+w+'" viewBox="0 0 36 18"><path fill="#db0011" d="M0 9L9 0V18ZM9 0H27L18 9ZM9 18H27L18 9ZM27 0L36 9L27 18Z"/></svg>'}
+$('logo').innerHTML=logo();$('person').innerHTML=icon('user',19)
+const btn=(label,act,cls='',more='')=>'<button type="button" class="btn '+cls+'" data-do="'+act+'" '+more+'>'+label+'</button>'
+const square=(name,label,act,off=false)=>'<button type="button" class="square" title="'+label+'" aria-label="'+label+'" data-do="'+act+'" '+(off?'disabled':'')+'>'+icon(name)+'</button>'
+const options=(list,v)=>list.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('')
+const teamNames=()=>teams.map(t=>t.name),results=['All results','Passed','Warning','Failed','Not run']
+const status=s=>'<span class="status '+s.split(' ')[0]+'">'+s+'</span>'
+const search=(id,ph,v='',cl='')=>'<label class="search '+cl+'">'+icon('search')+'<input type="search" id="'+id+'" value="'+esc(v)+'" aria-label="'+ph+'" placeholder="'+ph+'"></label>'
+const field=(label,id,v,list,cl='',attr='')=>'<label class="field '+cl+'"><span>'+label+'</span>'+(list?'<select id="'+id+'" '+attr+'>'+options(list,v)+'</select>':'<input id="'+id+'" value="'+esc(v)+'" '+attr+'>')+'</label>'
+const area=(label,id,v)=>'<label class="field full"><span>'+label+'</span><textarea rows="3" id="'+id+'">'+esc(v)+'</textarea></label>'
+const tags=(c,max=99)=>'<div class="tags">'+c.labels.slice(0,max).map((x,i)=>'<span class="chip c'+i%4+'">'+esc(x)+'</span>').join('')+(c.labels.length>max?'<span class="chip" title="'+esc(c.labels.slice(max).join(', '))+'">+'+(c.labels.length-max)+'</span>':'')+'</div>'
+const title=(c,owner=false)=>'<b>'+esc(c.name)+'</b><small>'+c.id+' · '+(owner?'Owner: ':'')+esc(c.owner)+'</small>'
+function table(head,rows,cls='',widths=[]){return '<div class="scroll"><table class="'+cls+'"><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+ (rows||'<tr><td class="empty" colspan="'+head.length+'">No matching records</td></tr>')+'</tbody></table></div>'}
+const hero=(name,desc,action,edit=false,category='Quality engineering')=>'<section class="hero '+(edit?'edit':'')+'"><div class="limit"><div><div class="eyebrow">'+category+'</div><h1>'+name+'</h1><p>'+desc+'</p></div>'+action+'</div></section>'
+const tabs=(names,active,act)=>'<div class="tabs">'+names.map((x,i)=>'<button data-do="'+act+':'+i+'" class="'+(i===active?'on':'')+'">'+x+'</button>').join('')+'</div>'
+function toast(msg){clearTimeout(toast.timer);$('toast').textContent=msg;$('toast').hidden=false;toast.timer=setTimeout(()=>$('toast').hidden=true,3200)}
+$('modal').addEventListener('close',()=>{if(!$('modal').open)$('modal').replaceChildren()})
+function modal(name,body,action,fn,wide=false){
+ const m=$('modal');m.classList.toggle('wide',wide)
+ m.innerHTML='<form><div class="bar row"><h2 id="modalTitle">'+esc(name)+'</h2><span class="push"></span>'+square('close','Close','dismiss')+'</div><div class="pad">'+body+'</div><div role="alert" id="error" hidden></div><footer class="row">'+btn(action?'Cancel':'Close','dismiss')+(action?'<button id="confirm" class="btn primary">'+action+'</button>':'')+'</footer></form>'
+ m.querySelector('form').onsubmit=e=>{e.preventDefault();if(fn&&fn()===false)return;m.close()}
+ if(!m.open)m.showModal()
+}
+function error(msg){$('error').hidden=false;$('error').textContent=msg;return false}
+const names=['Test cases','Test Suites','Teams','Schedules']
+let page=0,tc=null,suite=null,step=0,tab=1,suiteTab=0,mode=3,lib={q:'',team:'All teams',result:results[0],labels:[]},sf={q:'',team:'All teams'}
+function nav(){
+ $('nav').innerHTML=names.map((n,i)=>'<button class="'+(page===i?'on':'')+'" data-do="page:'+i+'">'+n+'</button>').join('')+'<button class="ai" data-do="ai" title="Easy Test Assistant" aria-label="Easy Test Assistant" aria-expanded="'+!assistant.hidden+'" aria-controls="assistant">'+icon('spark',18)+'<span>AI Assistant</span></button>'
+ document.title='Easy Test Plus · '+names[page]
+}
+let returnFromCase=null
+function go(n){returnFromCase=null;page=n;tc=suite=null;nav();[library,suiteList,teamList,schedules][page]();pageScroll(0,0)}
+function match(c,q='',res='All results',labs=[]){
+ const text=[c.name,c.id,c.team,c.owner,...c.labels].join(' ').toLowerCase()
+ return text.includes(q.toLowerCase().trim())&&(res===results[0]||c.last===res)&&labs.every(l=>c.labels.includes(l))
+}
+function searchPanel(filters,heading,locked=false){
+ const teamsShown=locked?[suite.team]:['All teams',...teamNames()]
+ const labels=[...new Set((locked?owned():cases).flatMap(c=>c.labels))].sort()
+ return '<div class="bar caseSearch"><div class="row wrap"><h2>'+heading+'</h2><span id="count" class="muted" aria-live="polite"></span><div class="row push filters">'+search('cq','Filter test cases',filters.q)+'<select class="filter" aria-label="Filter by team" id="ct" '+(locked?'disabled title="The suite owning team is fixed"':'')+'>'+options(teamsShown,filters.team)+'</select><select class="filter" aria-label="Filter by result" id="cr">'+options(results,filters.result)+'</select></div></div><div class="labelrow"><b>Filter by labels</b><div><div class="tokens"><div id="chips" class="tags"></div><input id="cl" placeholder="Add multiple labels…" aria-label="Add multiple labels" list="labels"></div><div class="row wrap"><small>Press Enter after each label · matches all selected labels</small><button id="resetSearch" class="link push" type="button">Clear filters</button></div><datalist id="labels">'+options(labels)+'</datalist></div></div></div>'
+}
+function bindSearch(filters,render,locked=false){
+ function update(){
+  const pool=locked?owned():cases.filter(c=>teamNames().includes(c.team)&&(filters.team==='All teams'||filters.team===c.team))
+  const list=pool.filter(c=>match(c,filters.q,filters.result,filters.labels))
+  $('chips').innerHTML=filters.labels.map((l,i)=>'<button type="button" class="chip" aria-label="Remove '+esc(l)+'" data-chip="'+i+'">'+esc(l)+' ×</button>').join('')
+  $('resetSearch').hidden=!(filters.labels.length||filters.q||filters.result!==results[0]||(!locked&&filters.team!=='All teams'))
+  render(list)
+ }
+ $('chips').onclick=e=>{const chip=e.target.closest('[data-chip]');if(chip){filters.labels.splice(+chip.dataset.chip,1);update();$('cl').focus()}}
+ $('cq').oninput=e=>{filters.q=e.target.value;update()}
+ $('cr').onchange=e=>{filters.result=e.target.value;update()}
+ if(!locked)$('ct').onchange=e=>{filters.team=e.target.value;update()}
+ $('cl').parentNode.onclick=e=>{if(!e.target.closest('button'))$('cl').focus()}
+ function applyLabels(){
+  filters.labels=[...new Set([...filters.labels,...labelsOf($('cl').value)])]
+  $('cl').value='';update()
+ }
+ $('cl').onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==='Enter'||e.key===','){e.preventDefault();applyLabels()}
+  else if(e.key==='Backspace'&&!e.target.value){filters.labels.pop();update()}
+ }
+ $('cl').oninput=e=>{if([...$('labels').options].some(o=>o.value===e.target.value)&&e.inputType!=='insertText')applyLabels()}
+ $('resetSearch').onclick=()=>{
+  filters.q=$('cl').value=$('cq').value='';filters.labels=[];filters.result=$('cr').value=results[0]
+  if(!locked)filters.team=$('ct').value='All teams'
+  update();$('cq').focus()
+ }
+ update()
+}
+const labelsOf=v=>[...new Set(v.split(',').map(x=>x.trim().toLowerCase().replace(/\s+/g,'-')).filter(Boolean))]
+function library(){
+ $('main').innerHTML=hero('Test cases','Create, search, and manage automated browser test cases across your teams.',btn('＋ Create new test case','newcase','primary'))+
+ '<div class="limit content"><section class="panel library">'+searchPanel(lib,'All test cases')+'<div id="caseTable"></div></section></div>'
+ bindSearch(lib,listCases)
+}
+function listCases(list){
+ $('count').textContent=list.length+' result'+(list.length===1?'':'s')
+ $('caseTable').innerHTML=table(['Test case','Team','Labels','Steps','Schedule','Last result',''],list.map(c=>'<tr class="clickable" data-do="open:'+c.id+'"><td><button class="case-title">'+esc(c.name)+'</button><small>'+c.id+' · '+esc(c.owner)+'</small></td><td>'+esc(c.team)+'</td><td>'+tags(c,3)+'</td><td>'+c.steps.length+'</td><td>'+esc(c.schedule)+'</td><td>'+status(c.last)+'</td><td>'+icon('right')+'</td></tr>').join(''),'', [24,14,21,7,19,10,5])
+}
+const types={url:'Open URL',input:'Input',click:'Click',assert:'Validate',wait:'Wait',select:'Select',hover:'Hover'}
+const symbols={url:'↗',click:'◎',input:'⌨',assert:'✓',wait:'◷',select:'☷',hover:'◈'}
+const defaultStep=type=>({name:types[type],type,target:'',value:'',timeout:'10 seconds',failure:'Stop test',kind:type==='url'?'URL':'CSS'})
+function openCase(id){page=0;nav();tc=copy(find(id));step=0;tab=1;detail();pageScroll(0,0)}
+function caseForm(create){
+ const c=create?{name:'',owner:'Steven',team:lib.team==='All teams'?teamNames()[0]:lib.team,description:'',labels:[]}:tc
+ if(!teamNames().length)return toast('Create a team first.')
+ modal(create?'Create new test case':'Edit details','<div class="grid">'+field('Test case name','cn',c.name,null,'full','required')+field('Team','team',c.team,teamNames(),' ',create?'':'disabled')+field('Owner','owner',c.owner,null,'','required')+area('Description','desc',c.description)+field('Labels, separated by commas','lab',c.labels.join(', '),null,'full')+'</div>',create?'Create test case':'Apply',()=>{
+ if(!$('cn').value.trim()||!$('owner').value.trim())return error('Enter a case name and owner.')
+ Object.assign(c,{name:$('cn').value.trim(),owner:$('owner').value.trim(),team:$('team').value,description:$('desc').value,labels:labelsOf($('lab').value)})
+ if(create){Object.assign(c,{id:'WEB-'+sequence++,schedule:'Not scheduled',last:'Not run',reports:[],steps:[defaultStep('url')]});cases.unshift(c);persist();openCase(c.id)}else detail()
+ })
+}
+function detail(){
+ $('main').innerHTML='<div class="detail"><div class="row crumb">'+esc(tc.team)+' / <button data-do="page:0">Test cases</button> / '+tc.id+'<span class="push"></span>'+square('close','Close test case','page:0')+'</div><div class="row wrap"><div><h1>'+esc(tc.name)+'</h1><div class="row wrap">'+tc.id+' <span>Owner: <b>'+esc(tc.owner)+'</b></span><button data-do="schedule:'+tc.id+'">'+icon('clock',13)+' '+esc(tc.schedule)+'</button></div><div class="row wrap" style="gap:6px">'+tags(tc)+'<button style="margin-top:12px" class="addtag" data-do="labels">＋ Add label</button></div></div><div class="row push actions">'+btn(icon('edit',14)+' Edit details','editcase')+btn(icon('play',14)+' Run test','run:'+tc.id)+btn('Save','savecase','primary')+'</div></div>'+tabs(['Overview','Workflow','Reports ('+tc.reports.length+')','JSON'],tab,'tab')+'</div><section id="view"></section>'
+ if(tab===1){$('view').innerHTML='<div class="workspace"><div class="canvas"><div class="eyebrow">Visual workflow</div><h2>Browser journey</h2><p>Select a step to edit its properties. Drag cards to reorder.</p><div class="flow" id="flow"></div></div><aside class="properties" id="props"></aside></div>';flow();properties();return}
+ const config={testCase:{id:tc.id,name:tc.name,team:tc.team,owner:tc.owner,labels:tc.labels,schedule:tc.schedule},steps:tc.steps.map((s,i)=>({step:i+1,...defaultStep(s.type),...s}))}
+ $('view').innerHTML='<div class="limit content"><div class="panel">'+(tab===0?'<div class="row bar"><h2>Test case overview</h2><span class="push"></span>'+status(tc.last)+'</div><div class="pad"><p>'+esc(tc.description)+'</p><p style="margin:15px 0">'+tc.steps.length+' steps · '+tc.reports.length+' reports · '+esc(tc.schedule)+'</p>'+btn('Manage schedule','schedule:'+tc.id)+'</div>':tab===2?caseHistory():'<div class="row bar"><h2>'+tc.id+' workflow</h2><span class="push"></span>'+btn('Download JSON','export')+'</div><pre id="json">'+esc(JSON.stringify(config,null,2))+'</pre>')+'</div></div>'
+}
+let drag=-1
+function gap(i){return '<div class="gap" data-gap="'+i+'"><button data-do="add:'+i+'" aria-label="Insert step '+(i+1)+'">+</button></div>'}
+function flow(){
+ $('flow').innerHTML='<div class="start">START</div>'+tc.steps.map((s,i)=>gap(i)+'<div role="button" tabindex="0" aria-pressed="'+(i===step)+'" class="step '+(i===step?'chosen':'')+'" draggable="true" data-index="'+i+'" data-do="step:'+i+'"><div class="row"><span class="number">'+(i+1)+'</span><span class="actionicon">'+symbols[s.type]+'</span><div class="grow"><b>'+esc(s.name||'Untitled step')+'</b><small>'+types[s.type]+'</small></div><span class="grip">⠿</span></div><div class="fields"><div><span>Target</span>'+esc(s.target||'—')+'</div><div><span>Value</span>'+esc(s.value||'—')+'</div></div></div>').join('')+'<div class="gap"></div><button class="plus" aria-label="Add step" data-do="add:'+tc.steps.length+'">+</button>'
+ document.querySelectorAll('.step').forEach(el=>{
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}}
+ el.ondragstart=e=>{drag=+el.dataset.index;e.dataTransfer.setData('text/plain',String(drag));el.classList.add('drag')}
+ el.ondragend=()=>{drag=-1;el.classList.remove('drag');clearDrop()}
+ })
+ $('flow').ondragover=e=>{if(drag<0)return;e.preventDefault();clearDrop();const at=dropIndex(e);$('flow').querySelectorAll('.gap')[at]?.classList.add('drop')}
+ $('flow').ondrop=e=>{e.preventDefault();if(drag<0)return;const at=dropIndex(e);move(drag,at>drag?at-1:at);drag=-1}
+}
+function dropIndex(e){const at=[...document.querySelectorAll('.step')].findIndex(c=>e.clientY<c.getBoundingClientRect().top+c.offsetHeight/2);return at<0?tc.steps.length:at}
+function clearDrop(){document.querySelectorAll('.drop').forEach(el=>el.classList.remove('drop'))}
+function move(from,to){tc.steps.splice(to,0,tc.steps.splice(from,1)[0]);step=to;flow();properties()}
+function properties(){
+ const s=tc.steps[step],v={...defaultStep(s.type),...s}
+ $('props').innerHTML='<div class="propinner"><div class="bar row"><h3><b>Action properties</b></h3><span class="muted push">Step '+(step+1)+' of '+tc.steps.length+'</span></div><div class="pad"><div class="hint">Fields sync automatically and immediately update the workflow card.</div>'+field('Step name','sn',s.name)+field('Browser action','action',types[s.type],Object.values(types))+'<label class="field"><span>Target</span><div class="row target"><select id="kind" aria-label="Target type">'+options(['URL','CSS','XPath','Text','Test ID'],v.kind)+'</select><input id="target" aria-label="Target" value="'+esc(s.target)+'"></div></label>'+area('Value / expected content','value',s.value)+'<div class="grid">'+field('Timeout','timeout',v.timeout,['5 seconds','10 seconds','15 seconds','30 seconds','60 seconds'])+field('On failure','failure',v.failure,['Stop test','Continue and warn','Retry once'])+'</div>'+btn('Remove this step','removeStep','remove',tc.steps.length===1?'disabled':'')+'<div class="row" style="margin-top:14px">'+btn('Move up','up','small',step===0?'disabled':'')+btn('Move down','down','small',step===tc.steps.length-1?'disabled':'')+'</div></div></div>'
+ for(const id of ['sn','target','value','kind','timeout','failure'])$(id).oninput=e=>{s[id==='sn'?'name':id]=e.target.value;flow()}
+ $('action').onchange=e=>{s.type=Object.keys(types).find(k=>types[k]===e.target.value);s.kind=s.type==='url'?'URL':'CSS';flow();properties()}
+}
+function selectStep(i){step=i;flow();properties();if(pageWidth()<=760)$('props').scrollIntoView()}
+function addStep(i){
+ modal('Add a browser action','<div class="grid">'+Object.entries(types).map(([k,n])=>btn(symbols[k]+' '+n,'insert:'+i+':'+k)).join('')+'</div>')
+}
+
+
+// Test Suites
+function stat(a,b,c){return '<div class="panel stat"><div>'+esc(a)+'</div><strong>'+esc(b)+'</strong>'+esc(c)+'</div>'}
+function suiteList(){
+ $('main').innerHTML=hero('Test Suite management','Create, search, and manage Test Suites across your teams.',btn('Create Test Suite','newSuite','primary'))+'<div class="limit content"><div class="stats" id="stats"></div>'+tabs(['All Test Suites','Test Suite runs'],suiteTab,'st')+'<div class="panel"><div class="bar row wrap"><h2>'+(suiteTab?'Test Suite runs':'All Test Suites')+'</h2><span id="sCount"></span><div class="row push filters">'+search('sq',suiteTab?'Suite or execution ID':'Filter Test Suites',sf.q)+'<span>Team</span><select id="st" aria-label="Suite team" class="filter">'+options(['All teams',...teamNames()],sf.team)+'</select></div></div><div id="suiteTable"></div></div></div>'
+ $('sq').oninput=()=>{sf.q=$('sq').value;listSuites()};$('st').onchange=()=>{sf.team=$('st').value;listSuites()};listSuites()
+}
+function listSuites(){
+ const list=suites.filter(s=>teamNames().includes(s.team)&&(sf.team==='All teams'||sf.team===s.team)&&(suiteTab||[s.name,s.team,s.id,...s.ids].join(' ').toLowerCase().includes(sf.q.trim().toLowerCase())))
+ const logs=runs.filter(r=>list.some(s=>s.id===r.id)&&(!suiteTab||[r.name,r.id,r.team,r.executionId,...r.items.map(c=>c.id)].join(' ').toLowerCase().includes(sf.q.trim().toLowerCase())))
+ $('stats').innerHTML=stat('Test Suites',list.length,sf.team)+stat('Test Cases referenced',list.reduce((a,b)=>a+b.ids.length,0),'Across visible Test Suites')+stat('Latest run',logs[0]?.last||'Not run',logs[0]?.date||'No Test Suite runs')
+ $('sCount').textContent=suiteTab?logs.length+' runs':list.length+' suites'
+ $('suiteTable').innerHTML=suiteTab?table(['Execution ID','Test Suite','Started','Execution settings','Test cases','Result'],logs.map((r,i)=>'<tr><td><button class="link" data-do="log:'+runs.indexOf(r)+'">'+esc(r.executionId||'View report')+'</button></td><td><button class="link" data-do="log:'+runs.indexOf(r)+'">'+esc(r.name)+'</button><small>'+r.id+'</small></td><td>'+esc(r.date)+'</td><td>'+r.env+' / '+r.browser+'</td><td>'+r.items.length+'</td><td>'+status(r.last)+'</td></tr>').join('')):table(['Test Suite','Owning team','Test cases','Schedule','Latest result','Actions'],list.map(s=>'<tr><td><button class="link" data-do="suite:'+s.id+'">'+esc(s.name)+'</button><small>'+s.id+' / '+s.env+' / '+s.browser+'</small></td><td>'+esc(s.team)+'</td><td>'+s.ids.length+'<small>'+s.ids.join(', ')+'</small></td><td><button style="text-align:left" data-do="schedule:'+s.id+'">'+esc(s.schedule)+'<small>'+nextRun(s.schedule)+'</small></button></td><td>'+status(s.last)+'</td><td><div class="row">'+square('play','Run '+s.id,'run:'+s.id)+square('edit','Edit '+s.id,'suite:'+s.id)+'</div></td></tr>').join(''),'',[22,17,22,17,12,10])
+}
+const modes=['A · Checklist','B · Side by side','C · Filter rules','D · Library table','E · Insert in order','F · Batch review']
+let selectedFilter='',selectedResult=results[0],picker,checked,excluded
+const owned=()=>cases.filter(c=>suite.team===c.team&&teamNames().includes(c.team))
+const selectedCases=()=>suite.ids.map(find).filter(c=>c&&c.team===suite.team)
+function resetPicker(){resetLibraryPicker();picker={query:'',res:results[0],label:'All labels',owner:'All owners',labs:[],all:false};checked=new Set();excluded=new Set();selectedFilter='';selectedResult=results[0]}
+
+// All three suite editors reuse the case library search. The draft alone owns membership.
+let suiteSearch,subset='all',slot=0,review=false,staged=new Set(),stagePage=false
+function resetLibraryPicker(){
+ suiteSearch={q:lib.q,team:suite.team,result:lib.result,labels:[...lib.labels]}
+ subset='all';slot=suite.ids.length;review=false;staged.clear();stagePage=mode===5
+}
+function designNav(){
+ return '<div class="row wrap designnav"><div class="choices">'+modes.slice(3).map((m,i)=>'<button data-do="mode:'+(i+3)+'" class="'+(mode===i+3?'on':'')+'" aria-pressed="'+(mode===i+3)+'">'+m+'</button>').join('')+'</div><select aria-label="Earlier designs" class="oldModes" onchange="if(this.value)changeMode(+this.value)"><option value="">Earlier designs</option>'+modes.slice(0,3).map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('')+'</select></div>'
+}
+function changeMode(i){
+ if(i===mode)return
+ if(mode===5&&staged.size)return modal('Leave batch selection?','This discards the '+staged.size+' pending selections. Cases already added to the suite will stay in the draft.','Discard selection',()=>{staged.clear();changeMode(i)})
+ const prior=mode>=3?suiteSearch:null
+ mode=i;resetPicker();if(prior)suiteSearch=prior
+ suiteEditor();pageScroll(0,0)
+}
+function suiteHeader(){
+ const editing=!!suite.id
+ return '<div class="hero reviewHead"><div class="limit"><div class="row wrap"><div class="grow"><div class="eyebrow">Test Suite management</div><h1>'+(editing?'Edit Test Suite':'Create Test Suite')+'</h1><div class="row wrap">'+(editing?suite.id+' · ':'')+'<b>'+esc(suite.name||'New suite')+'</b><span>·</span>'+esc(suite.team)+'</div></div>'+btn('Back to Test Suites','page:1')+'</div>'+designNav()+'</div></div>'
+}
+function modernEditor(){
+ const editing=!!suite.id
+ if(mode===5&&stagePage&&editing)return batchSearch()
+ $('main').innerHTML=suiteHeader()+'<div class="limit content suiteedit modern"><details class="panel settings" '+(editing?'':'open')+'><summary>Suite details &amp; execution settings <span id="execution" class="muted"></span></summary><div class="grid pad">'+field('Test Suite name','name',suite.name,null,'','placeholder="Enter a suite name"')+field('Owning team','team',suite.team,teamNames(),'',editing?'disabled':'')+area('Description','desc',suite.description)+field('Environment','env',suite.env,['UAT','SIT','Production'])+field('Browser','browser',suite.browser,['Chrome','Edge','Firefox','Safari'])+'<small class="full">'+(editing?'The owning team is fixed for this Test Suite.':'Changing the owning team clears selected cases after confirmation.')+' Manage schedules in Schedules.</small></div></details>'+
+ '<section class="panel" id="composer"><div class="row wrap bar"><h2>Test Cases</h2><span id="selCount" class="chip"></span><span id="total" class="muted"></span><div class="row push" id="caseButtons"></div></div><div id="pickArea"></div></section></div>'+
+ '<footer class="bottom"><div class="row wrap limit"><b id="summary" aria-live="polite"></b><span id="scope" class="muted"></span><span class="push"></span>'+btn('Cancel','page:1')+btn('Save Test Suite','saveSuite','primary')+'</div></footer>'
+}
+function suiteSearchResults(list){
+ const ordered=selectedCases().filter(c=>list.includes(c))
+ const available=list.filter(c=>!suite.ids.includes(c.id))
+ const rows=subset==='in'?ordered:subset==='out'?available:[...ordered,...available]
+ const choices=[['all','All',list.length],['in','In suite',ordered.length],['out','Available',available.length]]
+ $('count').textContent=list.length+' results'
+ $('membership').innerHTML=choices.map(([k,label,n])=>'<button class="'+(subset===k?'on':'')+'" data-do="subset:'+k+'">'+label+' <span>'+n+'</span></button>').join('')+'<div class="push">'+btn('Add all matches ('+available.length+')','addVisible','small',available.length&&subset!=='in'?'':'disabled')+'</div>'
+ $('addRows').innerHTML=table(['Order','Test case','Labels','Steps','Last result','Membership'],rows.map(c=>{
+ const inSuite=suite.ids.includes(c.id)
+ return '<tr class="'+(inSuite?'memberRow':'')+'"><td>'+(inSuite?orderButtons(c):'<span class="muted">—</span>')+'</td><td>'+title(c)+'</td><td>'+tags(c)+'</td><td>'+c.steps.length+'</td><td>'+status(c.last)+'</td><td>'+(inSuite?btn('Remove','rm:'+c.id,'small'):btn('＋ Add','direct:'+c.id,'small'))+'</td></tr>'
+ }).join(''),'matrix',[12,30,25,8,12,13])
+ $('membership').querySelector('[data-do="addVisible"]').onclick=()=>appendCases(available.map(c=>c.id))
+}
+function modernPicker(){
+ const host=$('pickArea')
+ if(mode===3){
+ host.innerHTML=searchPanel(suiteSearch,'Team library',true)+'<div class="row wrap membership" id="membership"></div><div id="addRows"></div>'
+ bindSearch(suiteSearch,suiteSearchResults,true)
+ }else if(mode===4){
+ slot=Math.min(slot,suite.ids.length)
+ const point=n=>'<button type="button" class="point '+(slot===n?'current':'')+'" data-do="slot:'+n+'" aria-pressed="'+(slot===n)+'">'+icon('plus',14)+(slot===n?'Insert here':'Insert')+'</button>'
+ host.innerHTML='<div class="insertLayout"><div class="sequence"><h3>Execution order</h3><small>Choose a gap to insert a case.</small>'+point(0)+selectedCases().map((c,i)=>'<div class="sequenceRow row">'+orderButtons(c)+'<div class="grow">'+title(c)+'</div>'+square('close','Remove '+c.id,'rm:'+c.id)+'</div>'+point(i+1)).join('')+'</div><div class="insertSearch">'+searchPanel(suiteSearch,'Find a case',true)+'<div class="insertNotice">Insert at position <b>'+String(slot+1).padStart(2,'0')+'</b>'+(slot<suite.ids.length?' before '+suite.ids[slot]:' at the end')+'</div><div id="addRows"></div></div></div>'
+ bindSearch(suiteSearch,list=>{
+ const available=list.filter(c=>!suite.ids.includes(c.id))
+ $('count').textContent=available.length+' available'
+ $('addRows').innerHTML=available.map(c=>'<div class="pickrow"><div class="grow">'+title(c)+tags(c)+'</div>'+status(c.last)+btn('Insert','insertCase:'+c.id,'small')+'</div>').join('')||'<div class="empty">'+(suite.ids.length===owned().length?'Every team case is in the suite.':'No available cases match these filters.')+'</div>'
+ },true)
+ }else{
+ host.innerHTML='<div class="row wrap libraryInvite"><div class="grow"><h3>Execution order</h3><small>Choose more cases from the Test cases library.</small></div>'+btn('Browse test cases','browse','primary')+'</div>'+selectionTable()
+ $('selq').oninput=e=>{selectedFilter=e.target.value;drawSelected()};$('selr').onchange=e=>{selectedResult=e.target.value;drawSelected()};drawSelected()
+ }
+}
+function batchSearch(){
+ $('main').innerHTML=suiteHeader()+'<div class="limit content modern"><section class="panel batchPanel"><div class="row wrap libraryInvite"><div class="grow"><h2>'+(review?'Review additions':'Add from Test cases')+'</h2><small>'+esc(suite.team)+' · '+suite.ids.length+' already in the suite · New cases run in selection order.</small></div>'+btn(review?'Continue selecting':'Return to suite',review?'keepPicking':'leaveBatch')+'</div>'+
+ (review?'':searchPanel(suiteSearch,'All test cases',true))+'<div class="row wrap membership" id="batchTools"></div><div id="batchRows"></div></section></div><footer class="bottom"><div class="limit row wrap"><b id="batchTotal" aria-live="polite"></b><span class="push"></span>'+btn('Cancel','leaveBatch')+'<span id="batchPrimary"></span></div></footer>'
+ if(review)batchRows([...staged].map(find))
+ else bindSearch(suiteSearch,batchRows,true)
+}
+function batchRows(list){
+ const available=list.filter(c=>!suite.ids.includes(c.id)),n=staged.size
+ if(!review)$('count').textContent=list.length+' results'
+ $('batchTools').innerHTML=(review?'<b>Cases to append</b>':'<label class="row"><input id="selectVisible" type="checkbox" '+(available.length?'':'disabled')+'> Select available ('+available.length+')</label>')+'<button class="link push" data-do="clearStaged" '+(n?'':'disabled')+'>Clear selection</button>'
+ $('batchRows').innerHTML=table([review?'Order':'Select','Test case','Team','Labels','Steps','Schedule','Last result'],list.map((c,i)=>{
+ const existing=suite.ids.includes(c.id)
+ return '<tr class="'+(staged.has(c.id)?'memberRow':'')+'"><td>'+(review?String(i+1+suite.ids.length).padStart(2,'0'):existing?'<span class="chip">In suite</span>':'<input aria-label="Select '+c.id+'" type="checkbox" data-stage="'+c.id+'" '+(staged.has(c.id)?'checked':'')+'>')+'</td><td>'+title(c)+(review?'<button class="link" data-do="unstage:'+c.id+'">Remove</button>':'')+'</td><td>'+esc(c.team)+'</td><td>'+tags(c)+'</td><td>'+c.steps.length+'</td><td>'+esc(c.schedule)+'</td><td>'+status(c.last)+'</td></tr>'
+ }).join(''),'matrix',[9,24,14,19,8,15,11])
+ $('batchTotal').textContent=n+' selected · '+[...staged].reduce((t,id)=>t+find(id).steps.length,0)+' steps'
+ $('batchPrimary').innerHTML=btn(review?'Add to suite ('+n+')':'Review selection ('+n+')',review?'applyBatch':'reviewBatch','primary',n?'':'disabled')
+ if(review)return
+ const marked=available.filter(c=>staged.has(c.id)).length
+ $('selectVisible').checked=!!marked&&marked===available.length
+ $('selectVisible').indeterminate=!!marked&&marked<available.length
+ $('selectVisible').onchange=e=>{available.forEach(c=>staged[e.target.checked?'add':'delete'](c.id));batchRows(list)}
+ $('batchRows').onchange=e=>{const id=e.target.dataset.stage;if(id){staged[e.target.checked?'add':'delete'](id);batchRows(list)}}
+}
+function leaveBatch(){staged.clear();review=false;stagePage=false;suiteEditor();pageScroll(0,0)}
+
+function editSuite(id){
+ if(!teams.length)return toast('Create a team before creating a suite.')
+ suite=id?copy(suites.find(s=>s.id===id)):{name:'',team:sf.team==='All teams'?teamNames()[0]:sf.team,description:'',ids:[],env:'UAT',browser:'Chrome',schedule:'Manual only',last:'Not run'}
+ resetPicker();suiteEditor();pageScroll(0,0)
+}
+function suiteEditor(){
+ const editing=!!suite.id
+ if(mode>=3){modernEditor();if(mode===5&&stagePage&&editing)return}
+ else $('main').innerHTML=hero(editing?'Edit Test Suite':'Create Test Suite',editing?suite.id+' · Owned by '+esc(suite.team):'Choose the owning team, then add its test cases in execution order.',btn('Back to Test Suites','page:1'),true,'Test Suite management')+
+ '<div class="limit content suiteedit"><section class="panel"><div class="bar row wrap"><h2>Suite details</h2><span class="muted push">'+(editing?'Owning Team stays fixed when editing an existing Test Suite.':'Only test cases belonging to the owning team can be added.')+'</span></div><div class="grid pad">'+field('Test Suite name','name',suite.name,null,'','placeholder="Enter a suite name"')+field('Owning team','team',suite.team,teamNames(),'',editing?'disabled':'')+area('Description','desc',suite.description)+'</div></section>'+
+ '<section class="panel" id="composer"><div class="bar row wrap"><h2>Test Cases</h2><span id="selCount" class="chip"></span><span id="total" class="muted"></span><div class="row push" id="caseButtons"></div></div><div class="row wrap switcher"><b>Add cases by</b><div class="choices">'+modes.map((m,i)=>'<button class="'+(mode===i?'on':'')+'" data-do="mode:'+i+'" aria-pressed="'+(mode===i)+'">'+m+'</button>').join('')+'</div><span class="muted push" id="scope"></span></div><div id="pickArea"></div></section>'+
+ '<section class="panel"><div class="bar row wrap"><h2>Execution settings</h2><span class="muted push">Applies to every Test Case in this Test Suite · Manage schedules in the Schedules tab</span></div><div class="pad grid">'+field('Environment','env',suite.env,['UAT','SIT','Production'])+field('Browser','browser',suite.browser,['Chrome','Edge','Firefox','Safari'])+'</div></section></div>'+
+ '<footer class="bottom"><div class="row wrap limit"><b id="summary"></b><span id="execution" class="muted"></span><span class="push"></span>'+btn('Cancel','page:1')+btn('Save Test Suite','saveSuite','primary')+'</div></footer>'
+ for(const k of ['name','desc','env','browser'])$(k).oninput=e=>{
+  suite[k==='desc'?'description':k]=e.target.value
+  if(mode>=3&&k==='name')document.querySelector('.reviewHead h1 + div b').textContent=suite.name||'New suite'
+  totals()
+ }
+ $('team').onchange=e=>{
+ const next=e.target.value;e.target.value=suite.team
+ const change=()=>{suite.team=next;suite.ids=[];resetPicker();suiteEditor()}
+ if(suite.ids.length)modal('Change owning team?','Changing to '+esc(next)+' will remove '+suite.ids.length+' selected cases from this draft. The original test cases will stay in the library.','Change team',change)
+ else change()
+ }
+ drawPicker()
+}
+function totals(){
+ const list=selectedCases(),n=list.length,attention=list.filter(c=>['Warning','Failed'].includes(c.last)).length
+ $('selCount').textContent=n+' selected';$('total').textContent=list.reduce((a,c)=>a+c.steps.length,0)+' total steps · '+attention+' need'+(attention===1?'s':'')+' attention'
+ $('summary').textContent=n+' Test Case'+(n===1?'':'s')+' selected';$('execution').textContent=[suite.team,suite.env,suite.browser].join(' · ')
+ $('scope').textContent=suite.team+' only · '+owned().length+' eligible'
+ $('caseButtons').innerHTML=btn('Clear all','clear','small',n?'':'disabled')+(mode===0?btn('＋ Add Test Cases','pick','small primary'):'')
+}
+function orderButtons(c){
+ const i=suite.ids.indexOf(c.id)
+ return '<div class="order"><b>'+String(i+1).padStart(2,'0')+'</b>'+square('up','Move '+c.id+' up','earlier:'+c.id,i===0)+square('down','Move '+c.id+' down','later:'+c.id,i===suite.ids.length-1)+'</div>'
+}
+function selectionTable(){
+ return '<div class="row wrap bar">'+search('selq','Filter selected Test Cases by name, ID, owner, or label',selectedFilter,'grow')+'<select aria-label="Selected results" id="selr" class="filter">'+options(results,selectedResult)+'</select><span id="inOrder"></span></div><div id="selTable"></div>'
+}
+function drawSelected(){
+ if(mode===1)return
+ const rows=selectedCases().filter(c=>match(c,selectedFilter,selectedResult))
+ $('inOrder').textContent=rows.length+' in execution order'
+ $('selTable').innerHTML=suite.ids.length?table(['Order','Test case','Labels','Steps','Last result',''],rows.map(c=>'<tr><td>'+orderButtons(c)+'</td><td>'+title(c,true)+'</td><td>'+tags(c)+'</td><td>'+c.steps.length+' steps</td><td>'+status(c.last)+'</td><td>'+btn(icon('close',14)+' Remove','rm:'+c.id,'small')+'</td></tr>').join(''),'', [10,31,30,9,10,10]):'<div class="empty">No cases selected. Add cases from '+esc(suite.team)+' to build the execution order.</div>'
+}
+function filters(split=false){
+ const labels=[...new Set(owned().flatMap(c=>c.labels))].sort(),owners=[...new Set(owned().map(c=>c.owner))].sort()
+ return '<div class="'+(split?'':'filters2')+'">'+search('pq','Search by name, ID, label or owner',picker.query)+(split?'<div class="row" style="margin-top:8px">':'')+'<select aria-label="Filter by result" id="pr">'+options(results,picker.res)+'</select><select id="pl" aria-label="Filter by '+(mode===2?'owner':'label')+'">'+(mode===2?options(['All owners',...owners],picker.owner):options(['All labels',...labels],picker.label))+'</select>'+(split?'</div>':'')+'</div>'
+}
+function candidates(){
+ return owned().filter(c=>!suite.ids.includes(c.id)&&match(c,picker.query,picker.res)&&
+ (mode===2?(picker.owner==='All owners'||picker.owner===c.owner)&&(!picker.labs.length||picker.labs[picker.all?'every':'some'](x=>c.labels.includes(x))):(picker.label==='All labels'||c.labels.includes(picker.label))))
+}
+function bindFilters(){
+ $('pq').oninput=e=>{picker.query=e.target.value;drawAvailable()}
+ $('pr').onchange=e=>{picker.res=e.target.value;drawAvailable()}
+ $('pl').onchange=e=>{picker[mode===2?'owner':'label']=e.target.value;drawAvailable()}
+}
+function drawPicker(){
+ totals()
+ if(mode>=3)return modernPicker()
+ const area=$('pickArea')
+ if(mode===1){
+ area.innerHTML='<div class="split"><section><div class="row pickhead"><b>Available cases</b><span class="push muted" id="availableCount"></span></div><div class="pad">'+filters(true)+'</div><div class="picks" id="available"></div><div id="batch" class="row wrap pickhead"></div></section><section><div class="row pickhead"><b>Execution order</b><span class="push muted">Runs top to bottom</span></div><div id="queue" class="picks"></div></section></div>'
+ bindFilters();drawAvailable();queue();return
+ }
+ let rules=''
+ if(mode===2){
+ const labels=[...new Set(owned().flatMap(c=>c.labels))].sort()
+ rules='<div class="querybox pad"><div class="row wrap" style="margin-bottom:14px"><b>Find a batch of test cases</b><button class="link push" data-do="resetRule">Reset filters</button></div>'+filters()+'<div class="row wrap" style="margin:15px 0"><select aria-label="Label match" style="width:170px" id="match">'+options(['Match any label','Match all labels'],picker.all?'Match all labels':'Match any label')+'</select>'+labels.map((x,i)=>'<button data-do="rule:'+i+'" class="toggle '+(picker.labs.includes(x)?'on':'')+'" aria-pressed="'+picker.labs.includes(x)+'">'+esc(x)+'</button>').join('')+'</div><div class="review row wrap" id="batch"></div><div class="picks" id="available"></div><small>Only the checked matches are added. Future changes to labels or results won’t change suite membership.</small></div>'
+ }
+ area.innerHTML=rules+selectionTable()
+ $('selq').oninput=e=>{selectedFilter=e.target.value;drawSelected()};$('selr').onchange=e=>{selectedResult=e.target.value;drawSelected()};drawSelected()
+ if(mode===2){bindFilters();$('match').onchange=e=>{picker.all=!!e.target.selectedIndex;drawAvailable()};drawAvailable()}
+}
+function queue(){
+ $('queue').innerHTML=selectedCases().map(c=>'<div class="pickrow">'+orderButtons(c)+'<div class="grow">'+title(c)+'</div>'+square('close','Return '+c.id+' to available cases','rm:'+c.id)+'</div>').join('')||'<div class="empty">Add a case to start the suite.</div>'
+}
+function checklist(){
+ checked.clear()
+ modal('Add Test Cases','<div class="row wrap" style="margin-bottom:14px"><b>'+esc(suite.team)+'</b><span class="muted">Only cases from this team can be added.</span></div>'+filters()+'<div id="batch" class="row wrap pickhead" style="margin-top:14px"></div><div class="picks" id="available"></div>','Add selected',()=>appendCases([...checked]),true)
+ bindFilters();drawAvailable();$('pq').focus()
+}
+function drawAvailable(){
+ const list=candidates(),rule=mode===2,split=mode===1
+ const marked=c=>rule?!excluded.has(c.id):checked.has(c.id)
+ const n=rule?list.filter(marked).length:checked.size
+ const all=list.length&&list.every(marked)
+ if(split)$('availableCount').textContent=list.length+' matches'
+ $('batch').innerHTML=(rule?'<b>'+list.length+' new matches · '+n+' checked</b>':'<label class="row"><input type="checkbox" id="checkAll" '+(all?'checked ':'')+(list.length?'':'disabled')+'> Select visible ('+list.length+')</label>')+'<span class="push"></span>'+(mode===0?'<b>'+n+' selected</b>':btn((rule?'Add matches':'Add selected')+' ('+n+')','batch','small primary',n?'':'disabled'))
+ if(!mode){$('confirm').textContent='Add selected ('+n+')';$('confirm').disabled=!n}
+ if(!rule)$('checkAll').onchange=e=>{list.forEach(c=>checked[e.target.checked?'add':'delete'](c.id));drawAvailable()}
+ $('available').innerHTML=list.map(c=>'<div class="pickrow '+(marked(c)?'selected':'')+'"><label class="row grow" style="cursor:pointer"><input aria-label="Select '+c.id+'" type="checkbox" data-check="'+c.id+'" '+(marked(c)?'checked':'')+'><div class="grow">'+title(c)+tags(c)+'</div></label>'+status(c.last)+(split?btn('＋ Add','one:'+c.id,'small'):'<span class="muted">'+c.steps.length+' steps</span>')+'</div>').join('')||'<div class="empty">'+(!owned().length?'This team has no test cases yet.':owned().length===suite.ids.length?'All cases from this team are already in the suite.':'No additional cases match these filters.')+'</div>'
+ $('available').onchange=e=>{const id=e.target.dataset.check;if(rule)excluded[e.target.checked?'delete':'add'](id);else checked[e.target.checked?'add':'delete'](id);drawAvailable()}
+}
+function appendCases(ids){
+ const valid=new Set(owned().map(c=>c.id))
+ if(!ids.length||ids.some(id=>!valid.has(id)))return false
+ suite.ids=[...new Set([...suite.ids,...ids])]
+ ids.forEach(id=>checked.delete(id));selectedFilter='';selectedResult=results[0];drawPicker();toast(ids.length+' case'+(ids.length===1?'':'s')+' added to the draft.')
+}
+function saveSuite(){
+ if(!suite.name.trim()){if($('name').closest('details'))$('name').closest('details').open=true;$('name').focus();return toast('Enter a Test Suite name.')}
+ if(!suite.ids.length)return toast('Select at least one test case.')
+ const prev=suites.find(s=>s.id===suite.id)
+ if((prev&&prev.team!==suite.team)||!teamNames().includes(suite.team)||selectedCases().length!==suite.ids.length||new Set(suite.ids).size!==suite.ids.length)return toast('Select unique cases from the owning team only.')
+ if(prev)Object.assign(prev,copy(suite));else suites.unshift({...suite,id:'SUITE-'+sequence++})
+ sf={q:'',team:'All teams'};suiteTab=0;go(1);if(persist())toast('Test Suite saved. Set its schedule in Schedules.')
+}
+
+
+function nextRun(schedule){
+ if(!schedule.includes(' at ')||schedule.includes('Paused'))return '–'
+ const now=new Date(Date.now()+28800000),date=new Date(now)
+ const [h,m]=schedule.split(' at ')[1].split(':').map(Number)
+ date.setUTCHours(h,m,0,0)
+ while(date<=now||(schedule.startsWith('Weekdays')&&[0,6].includes(date.getUTCDay()))||(schedule.startsWith('Weekly')&&date.getUTCDay()!==1)||(schedule.startsWith('Monthly')&&date.getUTCDate()!==1))date.setUTCDate(date.getUTCDate()+1)
+ return 'Next: '+date.toLocaleString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'<br>Asia/Hong_Kong'
+}
+let scheduleQ='',scheduleTeam='All teams',scheduleType='All types'
+function schedules(){
+ $('main').innerHTML=hero('Schedule dashboard','Manage recurring runs for individual test cases and complete Test Suites.',btn('＋ Add schedule','schedule','primary'),false,'Automated execution')+'<div class="limit content"><div class="panel"><div class="bar row wrap"><h2>Schedules</h2><div class="push filters row">'+search('sch','Filter schedules',scheduleQ)+'<select class="filter" id="schteam" aria-label="Scheduled team">'+options(['All teams',...teamNames()],scheduleTeam)+'</select><select class="filter" id="schtype" aria-label="Schedule type">'+options(['All types','Test Suite','Test case'],scheduleType)+'</select></div></div><div id="schedRows"></div></div></div>'
+ function refresh(){
+ scheduleQ=$('sch').value;scheduleTeam=$('schteam').value;scheduleType=$('schtype').value
+ $('schedRows').innerHTML=table(['Test case / Test Suite','Team','Schedule','Next run','Result','Actions'],[...suites,...cases].filter(c=>c.schedule.includes(' at ')&&[c.id,c.name,c.team].join(' ').toLowerCase().includes(scheduleQ.toLowerCase())&&(scheduleTeam==='All teams'||scheduleTeam===c.team)&&(scheduleType==='All types'||scheduleType===(c.ids?'Test Suite':'Test case'))).map(c=>'<tr><td><b>'+esc(c.name)+'</b><small>'+c.id+' · '+(c.ids?'Test Suite · '+c.ids.length+' cases':'Test case')+'</small></td><td>'+esc(c.team)+'</td><td>'+esc(c.schedule)+'</td><td>'+nextRun(c.schedule)+'</td><td>'+status(c.last)+'</td><td><div class="row">'+btn('Manage','schedule:'+c.id,'small')+square('play','Run '+c.id,'run:'+c.id)+'</div></td></tr>').join(''))
+ }
+ $('sch').oninput=$('schteam').onchange=$('schtype').onchange=refresh;refresh()
+}
+const item=id=>[...suites,...cases].find(c=>c.id===id)
+function schedule(id){
+ const targets=id?[item(id)]:[...suites,...cases]
+ if(!targets.length)return toast('Create a test case first.')
+ const frequencies=['Weekdays','Daily','Weekly (Monday)','Monthly (1st)']
+ modal('Schedule execution','<div class="grid"><label class="field full"><span>Test Suite or test case</span><select id="targetId">'+targets.map(c=>'<option value="'+c.id+'">'+c.id+' · '+esc(c.name)+'</option>').join('')+'</select></label>'+field('Frequency','freq','',frequencies)+'<label class="field"><span>Start time · Hong Kong</span><input id="time" required type="time"></label><label class="row"><input type="checkbox" id="pause"> Pause schedule</label><div id="removeSchedule"></div><div class="hint full" id="schedHint"></div></div>','Save schedule',()=>{
+ const t=item($('targetId').value);applySchedule(t,$('freq').value+' at '+$('time').value+($('pause').checked?' (Paused)':''))
+ })
+ function sync(){const t=item($('targetId').value)
+ $('freq').value=t.schedule.split(' at ')[0];if(!$('freq').value)$('freq').value='Weekdays'
+ $('time').value=t.schedule.match(/\d\d:\d\d/)?.[0]||'08:30';$('pause').checked=t.schedule.includes('Paused')
+ $('removeSchedule').innerHTML=t.schedule.includes(' at ')?btn('Remove schedule','unschedule','small remove'):''
+ $('schedHint').textContent=(t.ids?t.team+' · '+t.ids.length+' cases in suite order. ':'')+'This prototype stores the schedule locally. Background runs are simulated.'}
+ $('targetId').onchange=sync;sync()
+}
+function applySchedule(t,v){t.schedule=v;persist();if(tc){tc.schedule=v;detail()}else if(page===1)suiteList();else{scheduleQ='';scheduleTeam='All teams';scheduleType='All types';schedules()}toast('Schedule updated')}
+// The local prototype simulates browser actions. Store each result at execution time.
+const outcomes=['Passed','Warning','Failed','Skipped']
+const aggregate=items=>['Failed','Warning','Passed','Skipped'].find(v=>items.some(x=>x.last===v))||'Not run'
+const seconds=ms=>(ms/1000).toFixed(2)+' s'
+function executionId(){
+ const day=new Date().toISOString().slice(0,10).replaceAll('-','')
+ const prefix='RUN-'+day+'-'
+ let index=runs.length+1
+ while(runs.some(r=>r.executionId===prefix+String(index).padStart(4,'0')))index++
+ return prefix+String(index).padStart(4,'0')
+}
+function simulateCase(c){
+ const examples={
+  'WEB-997':['Warning','The statement download completed after the first check.'],
+  'PAY-851':['Failed','The expected decline message was missing.'],
+  'WEB-1064':['Failed','The transfer confirmation was missing.']
+ }
+ const example=examples[c.id]
+ const check=c.steps.findIndex(s=>s.type==='assert')
+ let stopped=false
+ const steps=c.steps.map((s,index)=>{
+  const target=s.type==='url'?s.target.split(/[?#]/)[0].replace(/^(https?:\/\/)[^/]*@/i,'$1'):s.target
+  const result={name:s.name,action:types[s.type]||s.type,target,last:'Passed',ms:({url:2250,input:320,click:670,wait:1800,assert:480}[s.type]||500)+index*30}
+  if(stopped||s.enabled===false){
+   result.last='Skipped';result.ms=0;result.note=stopped?'A previous step stopped this case.':'Disabled for this run.'
+  }else if(example&&index===check){
+   result.last=example[0];result.note=example[1]
+   if(result.last==='Failed'&&s.failure==='Continue and warn')result.last='Warning'
+   stopped=result.last==='Failed'
+  }
+  return result
+ })
+ const ms=steps.reduce((n,s)=>n+s.ms,0)
+ return {id:c.id,name:c.name,last:aggregate(steps),duration:seconds(ms),ms,steps,evidence:true}
+}
+// Render the simulated browser state from the saved run. Input values are never read.
+const evClock=ms=>[Math.floor(ms/60000),Math.floor(ms/1000)%60].map(n=>String(n).padStart(2,'0')).join(':')+'.'+String(ms%1000).padStart(3,'0')
+function drawEvidence(canvas,run,c,frame){
+ const {s,i,end}=frame,x=canvas.getContext('2d')
+ if(!x)return
+ const color=({Failed:'#bd0014',Warning:'#935600',Passed:'#00786c'})[s.last]
+ const ink='#142f40',grey='#546978',teal='#00786c'
+ const box=(a,b,w,h,fill)=>{x.fillStyle=fill;x.fillRect(a,b,w,h)}
+ const label=(value,a,b,size,fill=ink,bold=false,width=1030)=>{
+  x.fillStyle=fill;x.font=(bold?'bold ':'')+size+'px Arial, sans-serif'
+  let str=String(value)
+  if(str.length>110)str=str.slice(0,109)+'…'
+  if(x.measureText(str).width>width){while(str.length&&x.measureText(str+'…').width>width)str=str.slice(0,-1);str+='…'}
+  x.fillText(str,a,b)
+ }
+ const visited=c.steps.slice(0,i+1).filter(t=>t.last!=='Skipped')
+ const url=visited.filter(t=>t.action==='Open URL').pop()?.target
+ let path='test.local'
+ try{const u=new URL(url);if(/^https?:$/.test(u.protocol))path=u.host+u.pathname}catch{}
+ const page=path.split('/')[1],done=s.action==='Validate'
+ const fields={
+  login:['Online banking','User ID','Password','Log on'],
+  checkout:['Card payment','Card number','Order total','Pay now'],
+  statements:['Statements','Account','Statement period','Download PDF'],
+  transfers:['Transfer money','From account','Amount','Confirm transfer'],
+  start:['New application','Full name','Identity document','Continue']
+ }
+ const [title,a,b,button]=fields[page]||[c.name,'Page','Current element','Continue']
+ const inputs=visited.filter(t=>t.action==='Input').length
+ const masked=inputs?'•••• ••••':''
+ let first=masked,second=''
+ if(page==='login')second=inputs>1?'••••••••':''
+ else if(page==='checkout')second='HKD  480.00'
+ else if(page==='transfers'){first=visited.length>1?'Everyday  •• 2481':'';second=masked}
+ else if(page==='statements'){first='Everyday  •• 2481';second=visited.length>1?'Latest month':'Select month'}
+ else if(page==='start')second=done?'Upload document':''
+ else if(!fields[page]){first=path;second=s.action==='Input'?masked:s.target}
+ const focus=done?3:s.action==='Click'&&!/from-account|statement:/.test(s.target)?2:/password|amount|statement:/.test(s.target)?1:s.action==='Open URL'?-1:0
+ box(0,0,1120,630,'#edf2f5')
+ box(0,0,1120,54,'#dce4e9')
+ ;['#e07770','#e9b44b','#61af91'].forEach((cl,n)=>{x.fillStyle=cl;x.beginPath();x.arc(27+n*24,27,7,0,Math.PI*2);x.fill()})
+ box(106,10,978,34,'white');label(path,126,34,19,grey,false,925)
+ box(0,54,1120,78,ink);box(44,78,8,30,'#33c2a9');box(58,70,8,38,'#88ded4')
+ label(run.team||'Digital Banking',82,103,28,'white',true,680)
+ label(run.env+'   /   '+run.browser,848,101,20,'#d9eaf1',false,248)
+ box(48,164,1024,364,'white');box(48,164,1024,4,teal)
+ label(page==='login'&&done?'Account overview':title,84,223,32,ink,true,918)
+ const field=(n,name,value)=>{
+  const y=296+86*n
+  label(name,84,y,21,grey,true,275)
+  box(380,y-37,632,56,n===focus?color:'#bac8d0')
+  box(383,y-34,626,50,n===focus?'#effbf8':'#f8fafb')
+  label(value,400,y,23,ink,false,590)
+ }
+ if(done&&page==='login'){field(0,'Everyday account','HKD  12,680.00');field(1,'Savings account','HKD  46,320.00')}
+ else{field(0,a,first);field(1,b,second)}
+ if(done){
+  box(84,438,928,60,s.last==='Passed'?'#e4f5f1':s.last==='Failed'?'#fff0f1':'#fff4de')
+  box(84,438,5,60,color);label(s.note||({transfers:'Transfer successful',checkout:'Payment complete',login:'2 accounts available',start:'Ready for document upload'})[page]||s.name,110,476,22,color,true,876)
+ }else{
+  if(focus===2)box(375,436,310,62,'#86d8c9')
+  box(380,441,300,52,teal);label(button,410,475,22,'white',true,255)
+ }
+ if(focus>=0&&focus<3){
+  const a=focus===2?642:968,b=focus===2?465:281+focus*86
+  x.beginPath();[[0,0],[3,33],[11,24],[18,39],[25,36],[17,21],[30,20],[0,0]].forEach(([u,v],n)=>n?x.lineTo(a+u,b+v):x.moveTo(a+u,b+v))
+  x.strokeStyle='white';x.lineWidth=4;x.stroke();x.fillStyle=ink;x.fill()
+ }
+ box(0,558,1120,72,ink);box(0,558,9,72,color)
+ label((i+1)+'   /   '+s.name,32,590,22,'white',true,820)
+ label('SIMULATION    ·    '+c.id+'    ·    '+run.executionId,32,615,16,'#c3d6e1')
+ label(s.last+'   '+evClock(end),866,601,20,'white',true,235)
+}
+// Package locally rendered VP8 stills as a seekable, silent WebM at the recorded step times.
+function evidenceMovie(canvas,run,c,frames){
+ const bytes=(...values)=>Uint8Array.from(values)
+ const uint=n=>{
+  const out=[n&255]
+  while(n=Math.floor(n/256))out.unshift(n&255)
+  return bytes(...out)
+ }
+ function element(id,...parts){
+  const data=new Blob(parts)
+  let length=1
+  while(data.size>=2**(7*length)-1)length++
+  return new Blob([uint(id),uint(data.size+2**(7*length)),data])
+ }
+ const num=(id,n)=>element(id,uint(n))
+ const header=element(0x1a45dfa3,num(0x4286,1),num(0x42f7,1),num(0x42f2,4),num(0x42f3,8),element(0x4282,'webm'),num(0x4287,2),num(0x4285,2))
+ const duration=new DataView(new ArrayBuffer(8));duration.setFloat64(0,c.ms)
+ const info=element(0x1549a966,num(0x2ad7b1,1000000),element(0x4489,duration),element(0x4d80,'Easy Test'),element(0x5741,'Easy Test'))
+ const track=element(0x1654ae6b,element(0xae,num(0xd7,1),num(0x73c5,1),num(0x83,1),num(0x9c,0),element(0x86,'V_VP8'),element(0xe0,num(0xb0,canvas.width),num(0xba,canvas.height))))
+ let offset=info.size+track.size
+ const cues=[],clusters=[]
+ for(const f of frames){
+  drawEvidence(canvas,run,c,f)
+  const webp=canvas.toDataURL('image/webp',.88)
+  if(!webp.startsWith('data:image/webp;'))return null
+  const raw=atob(webp.split(',')[1])
+  if(raw.slice(12,16)!=='VP8 ')return null
+  const size=raw.charCodeAt(16)+raw.charCodeAt(17)*256+raw.charCodeAt(18)*65536+raw.charCodeAt(19)*16777216
+  const packet=Uint8Array.from(raw.slice(20,20+size),v=>v.charCodeAt(0))
+  const block=element(0xa3,bytes(129,0,0,128),packet)
+  const cluster=element(0x1f43b675,num(0xe7,f.start),block)
+  cues.push(element(0xbb,num(0xb3,f.start),element(0xb7,num(0xf7,1),num(0xf1,offset))))
+  clusters.push(cluster);offset+=cluster.size
+ }
+ return new Blob([header,element(0x18538067,info,track,...clusters,element(0x1c53bb6b,...cues))],{type:'video/webm'})
+}
+function evidenceVideo(host,canvas,run,c,frames,save){
+ const video=document.createElement('video')
+ video.className='evMedia';video.controls=true;video.muted=true;video.playsInline=true
+ video.setAttribute('aria-label','Simulated video of '+c.name)
+ let url,raf,disposed=false
+ function stop(){cancelAnimationFrame(raf);if(url){URL.revokeObjectURL(url);url=null}}
+ // Browsers without a VP8 encoder or player can replay the same frames directly.
+ function replay(){
+  if(disposed)return
+  stop();save.hidden=true
+  host.replaceChildren(canvas)
+  host.insertAdjacentHTML('beforeend','<div class="row evPlayer"><button type="button">Play</button><input type="range" min="0" max="'+c.ms+'" value="0" aria-label="Video timeline"><span></span></div>')
+  const seek=host.querySelector('input'),play=host.querySelector('button'),stamp=host.querySelector('span')
+  let pos=0,started=null,lastFrame
+  function paint(t){
+   pos=Math.min(t,c.ms);seek.value=pos
+   const f=frames.find(f=>f.end>pos)||frames[frames.length-1]
+   if(f!==lastFrame)drawEvidence(canvas,run,c,f)
+   lastFrame=f;stamp.textContent=(pos/1000).toFixed(1)+' / '+seconds(c.ms)
+  }
+  function pause(){stop();started=null;play.textContent='Play'}
+  function tick(now){
+   if(!host.isConnected||!host.closest('details').open)return pause()
+   paint(Math.max(0,now-started))
+   if(pos>=c.ms)pause();else raf=requestAnimationFrame(tick)
+  }
+  play.onclick=()=>{
+   if(started!==null)return pause()
+   if(pos>=c.ms)paint(0)
+   started=performance.now()-pos;play.textContent='Pause';raf=requestAnimationFrame(tick)
+  }
+  seek.oninput=()=>{paint(+seek.value);if(started!==null)started=performance.now()-pos}
+  paint(0)
+ }
+ let blob
+ try{if(video.canPlayType('video/webm; codecs="vp8"'))blob=evidenceMovie(canvas,run,c,frames)}catch{}
+ if(blob){
+  url=URL.createObjectURL(blob)
+  video.onerror=replay;video.src=url
+  host.replaceChildren(video);save.onclick=()=>downloadEvidence(blob,run,c,'.webm')
+ }else replay()
+ return ()=>{disposed=true;video.onerror=null;if(!video.paused)video.pause();stop()}
+}
+function downloadEvidence(blob,run,c,suffix){
+ if(!blob)return toast('Unable to prepare this download.')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=run.executionId+'-'+c.id+suffix
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+Object.assign(icons,{photo:'M3 5h18v14H3z M3 16l5-5 5 5 3-3 5 5 M16 9a1 1 0 1 1-2 0a1 1 0 1 1 2 0',film:'M3 6h12v12H3z M15 10l6-4v12l-6-4',log:'M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h4',download:'M12 3v12 M6 10l6 6 6-6 M4 17v4h16v-4',left:'M15 5l-7 7 7 7'})
+function evidencePanel(c){
+ if(!c.evidence)return '<div class="evEmpty"><b>Evidence</b><small>No evidence was saved for this earlier run.</small></div>'
+ const n=c.steps.filter(s=>s.last!=='Skipped').length
+ return '<section class="evidence" aria-label="Evidence for '+esc(c.id)+'"><div class="evHead row"><h3>Evidence</h3><div class="evTabs row">'+
+ ['Screenshots ('+n+')','Video','Logs'].map((label,i)=>'<button type="button" class="evButton" data-media="'+i+'" aria-pressed="false">'+icon(['photo','film','log'][i],17)+label+'</button>').join('')+
+ '</div><button type="button" class="evFold" aria-label="Toggle evidence" aria-expanded="false">'+icon('down')+'</button></div><div class="evContent" hidden></div></section>'
+}
+function bindEvidence(root,run,c,open=false){
+ if(!c.evidence)return
+ const panel=root.querySelector('.evidence'),content=panel.querySelector('.evContent'),fold=panel.querySelector('.evFold')
+ const tabs=panel.querySelectorAll('[data-media]'),shots=root.querySelectorAll('[data-shot]')
+ let time=0,active=-1,cleanup
+ const events=c.steps.map((s,i)=>{const start=time;time+=s.ms;return {s,i,start,end:time}})
+ const frames=events.filter(f=>f.s.last!=='Skipped')
+ let selected=frames.find(f=>f.s.last==='Failed')||frames.find(f=>f.s.last==='Warning')||frames[0]
+ const download=label=>'<button class="btn small evSave" type="button">'+icon('download')+' '+label+'</button>'
+ const canvas=document.createElement('canvas')
+ canvas.className='evMedia';canvas.width=1120;canvas.height=630;canvas.setAttribute('role','img')
+ function highlight(){
+  shots.forEach(b=>{
+   const on=active===0&&+b.dataset.shot===selected?.i
+   b.setAttribute('aria-pressed',on);b.closest('tr').classList.toggle('focusStep',on)
+  })
+ }
+ function screens(){
+  content.innerHTML='<div class="evTools row"><button type="button" class="square" aria-label="Previous screenshot">'+icon('left')+'</button><select aria-label="Screenshot by step">'+frames.map(f=>'<option value="'+f.i+'">Step '+(f.i+1)+' · '+esc(f.s.name)+'</option>').join('')+'</select><button type="button" class="square" aria-label="Next screenshot">'+icon('right')+'</button><span class="push"></span>'+download('Save PNG')+'</div><div class="evFrame"></div><div class="row evFoot" aria-live="polite"></div>'
+  const select=content.querySelector('select'),[prev,next]=content.querySelectorAll('.square')
+  content.querySelector('.evFrame').append(canvas)
+  function paint(f){
+   selected=f;select.value=f.i;prev.disabled=f===frames[0];next.disabled=f===frames[frames.length-1]
+   canvas.setAttribute('aria-label','Simulated screenshot · '+f.s.name+' · '+f.s.last)
+   drawEvidence(canvas,run,c,f);highlight()
+   content.querySelector('.evFoot').innerHTML=status(f.s.last)+'<span>'+evClock(f.end)+' · '+esc(f.s.note||f.s.action)+'</span><span class="push">Simulated screenshot</span>'
+  }
+  prev.onclick=()=>paint(frames[frames.indexOf(selected)-1])
+  next.onclick=()=>paint(frames[frames.indexOf(selected)+1])
+  select.onchange=()=>paint(events[+select.value])
+  content.querySelector('.evSave').onclick=()=>{const name='-step-'+(selected.i+1)+'.png';canvas.toBlob(b=>downloadEvidence(b,run,c,name))}
+  paint(selected)
+ }
+ function video(){
+  content.innerHTML='<div class="evTools row"><b>Simulated replay</b><span class="muted">'+seconds(c.ms)+'</span><span class="push"></span>'+download('Save video')+'</div><div class="evFrame"></div><div class="evFoot">Step screenshots play in execution order using the recorded durations.</div>'
+  canvas.setAttribute('aria-label','Simulated run of '+c.name)
+  cleanup=evidenceVideo(content.querySelector('.evFrame'),canvas,run,c,frames,content.querySelector('.evSave'))
+ }
+ function logs(){
+  const rows=[[0,'INFO',c.id+' · '+run.executionId+' · '+run.env+' / '+run.browser+' · '+run.date]]
+  for(const {s,i,start,end} of events){
+   const step='Step '+(i+1)+' · '+s.name
+   if(s.last!=='Skipped')rows.push([start,'INFO',step+' · '+s.action+' '+s.target])
+   rows.push([end,({Failed:'ERROR',Warning:'WARN',Skipped:'SKIP',Passed:'PASS'})[s.last],step+' · '+s.last+' · '+seconds(s.ms)+(s.note?' · '+s.note:'')])
+  }
+  rows.push([c.ms,'INFO','Case finished · '+c.last+' · '+c.duration])
+  content.innerHTML='<div class="evTools row"><b>Execution log</b><span class="muted">Simulated · elapsed time</span><span class="push"></span><label class="row"><input type="checkbox"> Issues only</label>'+download('Save log')+'</div><div class="evConsole" tabindex="0" aria-label="Case log"></div>'
+  const filter=content.querySelector('input'),consoleView=content.querySelector('.evConsole')
+  filter.onchange=()=>{
+   consoleView.innerHTML=rows.filter(([,level])=>!filter.checked||['ERROR','WARN','SKIP'].includes(level)).map(([t,level,msg])=>'<div class="'+level.toLowerCase()+'"><time>'+evClock(t)+'</time><b>'+level+'</b><span>'+esc(msg)+'</span></div>').join('')||'No issues in this run.'
+   consoleView.scrollTop=0
+  }
+  filter.onchange()
+  content.querySelector('.evSave').onclick=()=>downloadEvidence(new Blob(['Simulated execution\n'+rows.map(([t,l,m])=>evClock(t)+'  '+l+'  '+m).join('\n')],{type:'text/plain'}),run,c,'.log')
+ }
+ function show(n){
+  if(cleanup){cleanup();cleanup=null}
+  active=n;content.hidden=n<0;content.replaceChildren()
+  fold.setAttribute('aria-expanded',n>=0)
+  tabs.forEach((el,i)=>el.setAttribute('aria-pressed',i===n));highlight()
+  if(n<0)return
+  if(n!==2&&!frames.length){content.textContent='All steps were skipped. No media was captured. See Logs for details.';return}
+  ;[screens,video,logs][n]()
+ }
+ function reveal(){content.scrollIntoView({block:'nearest'})}
+ tabs.forEach((el,i)=>el.onclick=()=>{if(active!==i)show(i);reveal()})
+ fold.onclick=()=>{show(active<0?0:-1);if(active>=0)reveal()}
+ shots.forEach(b=>b.onclick=()=>{
+  selected=events[+b.dataset.shot];show(0);panel.scrollIntoView({block:'nearest'})
+  content.querySelector('select').focus({preventScroll:true})
+ })
+ root.addEventListener('toggle',()=>{if(!root.open&&active===1)show(-1)})
+ if(open)show(frames.length?0:2)
+}
+// Release media URLs when navigating away from a report or closing a dialog.
+const mediaCleanup=new MutationObserver(records=>{
+ for(const record of records)for(const el of record.removedNodes){
+  if(el.nodeType!==1||el.isConnected)continue
+  for(const video of el.querySelectorAll('video.evMedia'))if(video.src.startsWith('blob:'))URL.revokeObjectURL(video.src)
+ }
+})
+for(const el of [$('main'),$('modal')])mediaCleanup.observe(el,{childList:true})
+function run(id){
+ const t=tc?.id===id?tc:item(id),list=t.ids?t.ids.map(find):[t]
+ if(!list.length||list.some(c=>!c||c.team!==t.team))return toast('Check suite membership first.')
+ if(list.some(c=>!c.steps.length||c.steps.some(s=>!s.name.trim()||!s.target.trim())))return toast('Complete each step name and target before running.')
+ const log={date:new Date().toLocaleString('en-GB'),name:t.name,id,env:t.env||'UAT',browser:t.browser||'Chrome',team:t.team,items:list.map(simulateCase)}
+ log.last=aggregate(log.items)
+ log.executionId=t.ids?executionId():'CASE-'+Date.now().toString(36).toUpperCase()+'-'+(find(id).reports.length+1)
+ const ref=t.ids?{executionId:log.executionId,suite:true}:log
+ log.items.forEach(r=>{
+  const c=find(r.id);c.last=r.last
+  c.reports.unshift([log.date,r.last,r.duration,log.browser,'Simulation',ref])
+ })
+ if(t.ids){runs.unshift(log);t.last=log.last}
+ persist()
+ if(t.ids){showLog(log);return}
+ if(tc?.id===id){tc.reports=copy(find(id).reports);tc.last=log.last}
+ showCaseRun(log)
+}
+function breakdown(label,items){
+ const counts=outcomes.map(v=>[v,items.filter(x=>x.last===v).length])
+ const parts=counts.filter(([,n])=>n>0)
+ return '<div><div class="row"><h3>'+label+'</h3><span class="push runTotal">'+items.length+'</span></div><div class="runBar" aria-hidden="true">'+parts.map(([v,n])=>'<i class="'+v+'" style="flex:'+n+'"></i>').join('')+'</div><div class="runLegend row">'+counts.filter(([v,n])=>v!=='Skipped'||n).map(([v,n])=>'<span class="status '+v+'"><b>'+n+'</b> '+v+'</span>').join('')+'</div></div>'
+}
+function caseHistory(){
+ return table(['Run','Execution ID','Result','Duration','Browser','Started by','Details'],tc.reports.map(([date,result,duration,browser,by,ref],i)=>
+  '<tr><td>'+esc(date)+'</td><td>'+esc(ref?.executionId||'—')+(ref?.suite?'<small>Test Suite</small>':'')+'</td><td>'+status(result)+'</td><td>'+esc(duration)+'</td><td>'+esc(browser)+'</td><td>'+esc(by)+'</td><td>'+(ref?btn('View report','caseRun:'+i,'small'):'<small>No evidence saved</small>')+'</td></tr>').join(''))
+}
+function showCaseRun(ref){
+ const run=ref.suite?runs.find(r=>r.executionId===ref.executionId):ref
+ const c=ref.suite?run?.items.find(c=>c.id===tc.id):run.items[0]
+ if(!c)return toast('This report is no longer available.')
+ const main=$('main')
+ // Keep the originating editor and its unsaved changes when running from the assistant.
+ if(!$('singleCase')){
+  const y=assistant.hidden?window.scrollY:mainPage.scrollTop
+  if(tc?.id===c.id){
+   const fromHistory=tab===2
+   returnFromCase=()=>{tab=2;detail();pageScroll(0,fromHistory?y:0)}
+  }else if(!main.querySelector('.runHead')&&(page===3||page===0&&!tc)){
+   returnFromCase=()=>{(page===3?schedules:library)();pageScroll(0,y)}
+  }else{
+   const previous=Array.from(main.childNodes)
+   returnFromCase=()=>{main.replaceChildren(...previous);pageScroll(0,y)}
+  }
+ }
+ const meta='<span class="runMeta row"><span>Execution ID <b>'+esc(run.executionId)+'</b></span><span>'+esc(c.id)+' · '+esc(run.team)+'</span><span>'+esc(run.date)+'</span><span>'+esc(run.env)+' / '+esc(run.browser)+'</span>'+(ref.suite?'<span>Test Suite · '+esc(run.name)+'</span>':'')+'</span>'
+ const actions='<div class="row wrap caseActions">'+(c.evidence?btn('View evidence','jumpEvidence'):'')+btn('Close report','closeReport')+'</div>'
+ main.innerHTML=hero(esc(c.name),meta,actions,false,'Test case execution report')
+  +'<div class="limit content"><section class="runSummary caseSummary"><div class="verdict"><h3>Overall result</h3>'+status(c.last)+'<small>Simulated run · '+esc(c.duration)+' total</small></div>'
+  +breakdown('Steps',c.steps)+'</section>'+caseReport(c,0,true)+'</div>'
+ main.firstElementChild.classList.add('runHead')
+ document.title='Easy Test Plus · '+c.name+' · '+run.executionId
+ bindEvidence($('singleCase'),run,c,true)
+ const title=main.querySelector('h1')
+ title.tabIndex=-1;title.focus({preventScroll:true});pageScroll(0,0)
+}
+function caseReport(c,i,single=false){
+ const body=c.steps?table(['#','Test step','Action','Duration','Result'],c.steps.map((s,j)=>{
+  const camera=c.evidence&&s.last!=='Skipped'?'<button type="button" class="evShot" data-shot="'+j+'" title="View screenshot" aria-label="View screenshot for step '+(j+1)+'">'+icon('photo',17)+'</button>':''
+  return '<tr class="'+(s.last==='Failed'?'stepError':s.last==='Warning'?'stepIssue':'')+'"><td>'+String(j+1).padStart(2,'0')+'</td><td>'+camera+'<b>'+esc(s.name)+'</b><code>'+esc(s.target)+'</code>'+(s.note?'<small class="diagnostic">'+esc(s.note)+'</small>':'')+'</td><td>'+esc(s.action)+'</td><td>'+seconds(s.ms)+'</td><td>'+status(s.last)+'</td></tr>'
+ }).join(''),'', [7,43,18,15,17]):'<div class="pad muted">Step results were not recorded for this earlier execution.</div>'
+ if(single)return '<details class="panel runCase" open id="singleCase"><summary><h2>Step results</h2>'+icon('down')+'</summary>'+body+evidencePanel(c)+'</details>'
+ return '<details class="panel runCase" open id="runCase'+i+'"><summary><span class="number">'+(i+1)+'</span><div class="grow"><b>'+esc(c.name)+'</b><small>'+esc(c.id)+' · '+(c.steps?c.steps.length+' steps · ':'')+esc(c.duration)+'</small></div>'+status(c.last)+icon('down')+'</summary>'+body+evidencePanel(c)+'</details>'
+}
+function showLog(r){
+ const allSteps=r.items.flatMap(c=>c.steps||[]),legacy=!r.executionId
+ const meta='<span class="runMeta row"><span>Execution ID <b>'+esc(r.executionId||'Unavailable')+'</b></span><span>'+esc(r.id)+' · '+esc(r.team||item(r.id)?.team)+'</span><span>'+esc(r.date)+'</span><span>'+esc(r.env)+' / '+esc(r.browser)+'</span></span>'
+ const navigation=r.items.map((c,i)=>'<button data-do="jumpCase:'+i+'"><span class="row">'+esc(c.id)+'<span class="push">'+status(c.last)+'</span></span><b>'+esc(c.name)+'</b></button>').join('')
+ const actions='<div class="row wrap">'+btn('Test Suite runs','history')+btn('Close report','closeReport')+'</div>'
+ $('main').innerHTML=hero(esc(r.name),meta,actions,false,'Test Suite execution report')
+  +'<div class="limit content"><section class="runSummary"><div class="verdict"><h3>Overall result</h3>'+status(r.last)+'<small>Simulated run'+(legacy?'':' · '+seconds(r.items.reduce((a,b)=>a+b.ms,0))+' total')+'</small></div>'
+  +breakdown('Test cases',r.items)+(legacy?'<div><h3>Steps</h3><small>Unavailable for this earlier run</small></div>':breakdown('Steps',allSteps))+'</section>'
+  +'<div class="runTools row wrap"><h2>Execution details</h2><span class="push"></span>'+btn('Expand all','expandReport','small')+btn('Collapse all','collapseReport','small')+'</div>'
+  +'<div class="runGrid"><aside class="runNav panel"><div class="bar"><b>Test cases in run order</b></div>'+navigation+'</aside><div class="grow">'+r.items.map((c,i)=>caseReport(c,i)).join('')+'</div></div>'
+  +'<small class="runNote">Prototype simulation. A failure takes priority over a warning in the overall result.</small></div>'
+ r.items.forEach((c,i)=>bindEvidence($('runCase'+i),r,c))
+ $('main').firstElementChild.classList.add('runHead')
+ pageScroll(0,0)
+}
+function teamList(){
+ $('main').innerHTML=hero('Team management','Teams where you are an administrator or a member.',btn('＋ Create team','newTeam','primary'),false,'Access and ownership')+'<div class="limit content"><section class="panel">'+table(['Team','Your role','Members','Cases','Suites','Actions'],teams.map((t,i)=>'<tr><td><b>'+esc(t.name)+'</b><small>Lead · '+esc(t.lead)+'</small></td><td>'+t.role+'</td><td>'+t.members+'</td><td>'+cases.filter(c=>c.team===t.name).length+'</td><td>'+suites.filter(s=>s.team===t.name).length+'</td><td><div class="row">'+btn('View tests','viewTeam:'+i,'small')+(t.role==='Team admin'?btn('Delete','delTeam:'+i,'small remove'):'')+'</div></td></tr>').join(''))+'</section></div>'
+}
+function createTeam(){modal('Create team',field('Team name','teamName','',null,'','required'),'Create team',()=>{
+ const name=$('teamName').value.trim();if(!name||['All teams',...teamNames()].some(x=>x.toLowerCase()===name.toLowerCase()))return error('Choose a unique team name.')
+ teams.push({name,lead:'Steven',role:'Team admin',members:1});persist();teamList()
+})}
+function deleteTeam(i){
+ const t=teams[i];if(t.role!=='Team admin')return
+ const keep=c=>c.team!==t.name
+ modal('Delete '+t.name+'?','This removes '+cases.filter(c=>!keep(c)).length+' test cases, '+suites.filter(c=>!keep(c)).length+' suites and their schedules and reports from this prototype.','Delete team',()=>{
+ teams.splice(i,1);cases=cases.filter(keep);suites=suites.filter(keep);runs=runs.filter(r=>item(r.id));scheduleTeam=sf.team=lib.team='All teams';lib.labels=[];persist();teamList()
+ })
+}
+// Offline assistant. Search only the local catalogue and wait for an explicit Run click.
+Object.assign(icons,{
+ spark:'M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9ZM19 2v6m-3-3h6m-2 12v4m-2-2h4',
+ expand:'M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6',
+ shrink:'M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6',
+ issue:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 7v6m0 4h.01',
+ steps:'m3 6 2 2 3-4m-5 9 2 2 3-4m-5 9 2 2 3-4M11 6h10m-10 7h10m-10 7h10',
+ group:'M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 7m1 3a5 5 0 0 1 4 5v1',
+ upArrow:'M12 20V4m-7 7 7-7 7 7'
+})
+const assistant=$('assistant'),question=$('question'),aiTeam=$('aiTeam'),thread=$('aiThread')
+const aiState={matches:[],prompts:[]}
+assistant.querySelector('.aiMark').innerHTML=icon('spark',23)
+assistant.querySelector('.aiNew').innerHTML=icon('plus',17)+'<span>New chat</span>'
+assistant.querySelector('.aiClose').innerHTML=icon('close',19)
+assistant.querySelector('.aiSend').innerHTML=icon('upArrow',21)
+assistant.querySelector('.aiScope').insertAdjacentHTML('afterbegin',icon('group',16))
+// Keep the chat outside the routed content. The divider changes direction on narrow screens.
+const workbench=$('workbench'),grip=$('dockGrip'),mainPage=$('main')
+const dockKey=storageKey+'-assistant'
+const dockSizes={side:0,stack:0}
+const pageWidth=()=>mainPage.clientWidth||innerWidth
+function pageScroll(x,y){
+ if(assistant.hidden)window.scrollTo(x,y)
+ else {mainPage.scrollLeft=x;mainPage.scrollTop=y}
+}
+function dockBounds(){
+ const stacked=innerWidth<980
+ const available=stacked?(workbench.clientHeight||innerHeight-110):(workbench.clientWidth||innerWidth)
+ const max=stacked?Math.max(100,Math.min(available*.68,available-85)):Math.min(680,available-650,available*.49)
+ const min=stacked?Math.min(max,Math.max(140,Math.min(215,available*.34))):320
+ const normal=stacked?Math.max(215,available*.395):Math.min(435,Math.max(356,available*.28))
+ return {stacked,axis:stacked?'stack':'side',min:Math.round(min),max:Math.round(max),normal:Math.round(normal)}
+}
+function layoutDock(value){
+ if(assistant.hidden)return
+ const {stacked,axis,min,max,normal}=dockBounds()
+ if(Number.isFinite(value))dockSizes[axis]=Math.round(Math.min(max,Math.max(min,value)))
+ const size=Math.round(Math.min(max,Math.max(min,dockSizes[axis]||normal)))
+ document.body.style.setProperty('--dock-size',size+'px')
+ grip.setAttribute('aria-orientation',stacked?'horizontal':'vertical')
+ grip.setAttribute('aria-valuemin',min);grip.setAttribute('aria-valuemax',max)
+ grip.setAttribute('aria-valuenow',size);grip.setAttribute('aria-valuetext',size+' pixels')
+ const expanded=size>=max-1
+ assistant.classList.toggle('expanded',expanded)
+ const b=assistant.querySelector('.aiExpand')
+ b.hidden=max<=min
+ b.innerHTML=icon(expanded?'shrink':'expand',16)
+ b.title=(expanded?'Restore':'Expand')+' assistant'
+ b.setAttribute('aria-label',b.title)
+}
+function resizeAssistant(){
+ const bounds=dockBounds()
+ if(assistant.classList.contains('expanded')){dockSizes[bounds.axis]=0;layoutDock()}
+ else layoutDock(bounds.max)
+}
+let resizing=null
+grip.onpointerdown=e=>{
+ if(e.button!==0)return
+ grip.setPointerCapture(e.pointerId);grip.classList.add('dragging')
+ resizing={id:e.pointerId,x:e.clientX,y:e.clientY,size:Number(grip.getAttribute('aria-valuenow'))}
+}
+grip.onpointermove=e=>{
+ if(resizing?.id!==e.pointerId)return
+ layoutDock(resizing.size+(dockBounds().stacked?resizing.y-e.clientY:resizing.x-e.clientX))
+}
+grip.onlostpointercapture=()=>{resizing=null;grip.classList.remove('dragging')}
+grip.ondblclick=()=>{dockSizes[dockBounds().axis]=0;layoutDock()}
+grip.onkeydown=e=>{
+ const {stacked,min,max}=dockBounds(),size=Number(grip.getAttribute('aria-valuenow'))
+ const keys=stacked?{ArrowUp:size+24,ArrowDown:size-24}:{ArrowLeft:size+24,ArrowRight:size-24}
+ const value=({Home:min,End:max,...keys})[e.key]
+ if(Number.isFinite(value)){e.preventDefault();layoutDock(value)}
+}
+window.addEventListener('resize',()=>layoutDock())
+if(window.ResizeObserver)new ResizeObserver(()=>layoutDock()).observe(workbench)
+function refreshAssistant(){
+ if(assistant.hidden)return
+ const scope=aiTeam.value,choices=['All teams',...teamNames()]
+ if(choices.join('\n')!==Array.from(aiTeam.options,o=>o.value).join('\n'))aiTeam.innerHTML=options(choices,scope)
+ if(scope!==aiTeam.value)aiState.matches=[]
+ if(!$('aiWelcome').hidden)aiSuggestions()
+ const chat=$('chat'),y=chat.scrollTop
+ for(const card of thread.querySelectorAll('.aiCard')){
+  const id=card.dataset.case,c=tc?.id===id?tc:find(id)
+  if(!c){card.textContent='This test case is no longer available.';continue}
+  const template=document.createElement('template')
+  template.innerHTML=aiCard(c,!!card.querySelector('details')?.open)
+  const fresh=template.content.firstElementChild
+  if(!card.isEqualNode(fresh))card.replaceWith(fresh)
+ }
+ chat.scrollTop=y
+}
+new MutationObserver(refreshAssistant).observe(mainPage,{childList:true})
+function ai(focus=true){
+ if(assistant.hidden){
+  const y=window.scrollY
+  document.body.classList.add('docked')
+  assistant.hidden=grip.hidden=false
+  $('nav').querySelector('.ai').setAttribute('aria-expanded','true')
+  layoutDock();refreshAssistant();aiCompose()
+  mainPage.scrollTop=y
+  try{sessionStorage.setItem(dockKey,'open')}catch{}
+ }
+ if(focus)question.focus({preventScroll:true})
+}
+function closeAssistant(){
+ const y=mainPage.scrollTop
+ assistant.hidden=grip.hidden=true
+ document.body.classList.remove('docked')
+ document.body.style.removeProperty('--dock-size')
+ const button=$('nav').querySelector('.ai')
+ button.setAttribute('aria-expanded','false');button.focus({preventScroll:true})
+ window.scrollTo(0,y)
+ try{sessionStorage.removeItem(dockKey)}catch{}
+ if(location.hash==='#assistant')try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''}
+}
+function aiCatalogue(){
+ return cases.map(c=>c.id===tc?.id?tc:c).filter(c=>aiTeam.value==='All teams'||aiTeam.value===c.team)
+}
+function aiSuggestions(){
+ const all=aiCatalogue(),bad=all.filter(c=>c.last==='Failed'),current=all.find(c=>c.id===tc?.id)
+ const example=current||all.find(c=>c.labels.includes('smoke'))||all[0]
+ const failed=bad.length===1?'1 case failed its latest run':bad.length+' cases failed their latest run'
+ const prompts=[]
+ if(!all.length){
+  aiState.prompts=[]
+  $('aiSuggestions').innerHTML='<p>No test cases in this selection.</p>'+(aiTeam.value==='All teams'?'':btn('Search all teams','aiclearscope','small aiMore'))
+  return
+ }
+ if(current)prompts.push(['steps','Review '+current.id,current.name])
+ prompts.push(['issue','Which tests failed?',bad.length?failed:'Check the latest results'])
+ const sample=all.find(c=>c.labels.includes('smoke'))
+ prompts.push(['search',sample?'Find smoke tests':'Show all test cases',sample?'Search by the smoke label':all.length+' cases in this selection'])
+ if(example&&!current)prompts.push(['steps','Review '+example.id,example.name])
+ prompts.push(['play','Run '+example.id,'Preview the case before starting a run'])
+ aiState.prompts=prompts
+ $('aiSuggestions').innerHTML=prompts.map(([key,title,desc],i)=>'<button type="button" class="aiSuggest" data-do="aisuggest:'+i+'"><span class="aiSymbol '+key+'">'+icon(key,20)+'</span><span class="grow"><strong>'+esc(title)+'</strong><small>'+esc(desc)+'</small></span>'+icon('right',16)+'</button>').join('')
+}
+function aiCompose(){
+ assistant.querySelector('.aiSend').disabled=!question.value.trim()
+ question.style.height='auto'
+ if(question.value)question.style.height=Math.min(115,question.scrollHeight)+'px'
+}
+function aiReset(){
+ thread.replaceChildren();aiState.matches=[]
+ $('aiWelcome').hidden=false;question.value='';aiCompose();aiSuggestions()
+ $('chat').scrollTop=0;question.focus()
+}
+aiTeam.onchange=()=>{aiSuggestions();aiState.matches=[]}
+question.oninput=aiCompose
+question.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();answer(question.value)}
+}
+$('ask').onsubmit=e=>{e.preventDefault();answer(question.value)}
+function searchAssistant(text){
+ const all=aiCatalogue()
+ const q=text.toLowerCase().replace(/\blog[ -]?in\b|\bsign[ -]?in\b/g,'login')
+ const ids=q.match(/\b[a-z]+-\d+\b/g)
+ if(ids)return all.filter(c=>ids.includes(c.id.toLowerCase()))
+ if(/\b(this|current|selected) (test )?case\b/.test(q)&&tc)return all.filter(c=>c.id===tc.id)
+ if(/\b(it|that one|those|them|first one|second one|last one)\b/.test(q)&&aiState.matches.length){
+  const prev=aiState.matches.map(id=>all.find(c=>c.id===id)).filter(Boolean)
+  if(/\b(first|second|last) one\b/.test(q))return [prev[/first/.test(q)?0:/second/.test(q)?1:prev.length-1]].filter(Boolean)
+  return prev
+ }
+ const wanted=[]
+ if(/\b(fail|failed|failing|failure|failures|errors?)\b/.test(q))wanted.push('Failed')
+ if(/\b(warn|warnings?|warned)\b/.test(q))wanted.push('Warning')
+ if(/\b(passed|passing|successful)\b/.test(q))wanted.push('Passed')
+ if(/\b(not run|never run|unrun|untested)\b/.test(q))wanted.push('Not run')
+ const skip=new Set('a an all and are by can case cases check could do did does explain find for from give has have i in is its label labels labelled labeled last latest list look me my of on or please result results review run runs running search show simulate start status step steps team tests test the their to want what which with would you coverage why how tell scheduled schedule schedules'.split(' '))
+ const words=q.replace(/\b(not run|never run|unrun|untested|fail|failed|failing|failures?|errors?|warn|warnings?|warned|passed|passing|successful)\b/g,' ').match(/[\p{L}\p{N}]+/gu)||[]
+ const terms=words.filter(w=>!skip.has(w)).map(w=>w.replace(/s$/,''))
+ if(!terms.length&&!wanted.length&&!/\b(all|cases|tests|scheduled|schedules)\b/.test(q))return []
+ return all.filter(c=>{
+  if(wanted.length&&!wanted.includes(c.last))return false
+  if(/\bschedules?d?\b/.test(q)&&!c.schedule.includes(' at '))return false
+  const hay=[c.id,c.name,c.team,c.owner,...c.labels,c.description,...c.steps.map(s=>s.name)].join(' ').toLowerCase()
+  return terms.every(w=>hay.includes(w))
+ })
+}
+function aiCard(c,review){
+ const r=c.reports[0]?.[5]
+ const log=r?.suite?runs.find(x=>x.executionId===r.executionId):r
+ const problem=log?.items.find(x=>x.id===c.id)?.steps?.find(s=>['Failed','Warning'].includes(s.last))
+ const steps=c.steps.map((s,i)=>'<li><span class="number">'+(i+1)+'</span><div class="grow">'+esc(s.name)+'<small>'+esc(types[s.type]||s.type)+(s.enabled===false?' · Disabled':'')+'</small></div></li>').join('')
+ const note=problem?'<p class="aiDiagnosis"><b>'+esc(problem.name)+'</b> · '+esc(problem.note||problem.last)+'</p>':''
+ const canOpen=!suite&&!tc&&!$('singleCase')&&!document.querySelector('.runHead')
+ return '<article class="aiCard" data-case="'+esc(c.id)+'"><div class="row"><span class="aiId">'+esc(c.id)+'</span><span class="push"></span>'+status(c.last)+'</div><h3>'+esc(c.name)+'</h3><small>'+esc(c.team)+' · '+esc(c.owner)+(c.id===tc?.id?' · Current editor':'')+'</small>'+tags(c,4)+note+
+ '<details'+(review?' open':'')+'><summary>Review '+c.steps.length+' steps</summary><p>'+esc(c.description)+'</p><small>'+esc(c.schedule)+'</small><ol>'+steps+'</ol></details>'+
+ '<div class="row aiButtons">'+(canOpen?btn('Open test case','aiopen:'+c.id,'small'):'')+btn(icon('play',14)+' Simulate run','airun:'+c.id,'small primary','aria-label="Simulate run for '+esc(c.id)+'"')+'</div></article>'
+}
+function aiShowCards(host,ids,review){
+ const batch=ids.slice(0,3).map(id=>tc?.id===id?tc:find(id)).filter(Boolean)
+ host.insertAdjacentHTML('beforeend',batch.map(c=>aiCard(c,review)).join(''))
+ if(ids.length>3){
+  const more=document.createElement('button');more.className='aiMore';more.type='button'
+  more.textContent='Show more ('+(ids.length-3)+' remaining)'
+  more.onclick=()=>{more.remove();aiShowCards(host,ids.slice(3),false)}
+  host.append(more)
+ }
+}
+function answer(text){
+ const q=text.trim()
+ if(!q)return
+ const results=searchAssistant(q)
+ const preview=/\b(review|steps?|explain|why|run|simulate|start)\b/i.test(q)&&results.length===1
+ const summary=results.length===0?'I couldn’t find a matching test case. Try a case ID, a label or another team.':
+  results.length===1?(preview&&/\b(run|start|simulate)\b/i.test(q)?'Review the steps, then choose Simulate run to start.':'I found one matching test case.'):'I found '+results.length+' matching test cases.'
+ const turn=document.createElement('section')
+ turn.className='aiTurn'
+ turn.innerHTML='<div class="aiMine">'+esc(q)+'</div><div class="aiReply row">'+icon('spark',17)+' Easy Test <small>· '+esc(aiTeam.value)+'</small></div><p class="aiLead">'+summary+'</p>'
+ aiState.matches=results.map(c=>c.id)
+ aiShowCards(turn,aiState.matches,preview)
+ if(!results.length)turn.insertAdjacentHTML('beforeend',aiTeam.value==='All teams'?btn('Show all test cases','aiall','small aiMore'):btn('Search all teams','aiclearscope','small aiMore'))
+ $('aiWelcome').hidden=true;thread.append(turn)
+ question.value='';aiCompose();question.focus({preventScroll:true})
+ const chat=$('chat')
+ chat.scrollTop+=turn.getBoundingClientRect().top-chat.getBoundingClientRect().top
+}
+function aiAction(id,execute){
+ const c=find(id)
+ if(!c)return toast('This test case is no longer available.')
+ if(execute)run(id)
+ else if(suite||tc||document.querySelector('.runHead'))answer('Review '+id)
+ else openCase(id)
+ refreshAssistant()
+}
+
+
+function updateMembers(){
+ totals()
+ if(mode>=3)return modernPicker()
+ if(mode===1){queue();drawAvailable()}else{drawSelected();if(mode===2)drawAvailable()}
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]');if(!el||el.disabled)return
+ const [a,v,k]=el.dataset.do.split(':'),i=Number(v)
+ switch(a){
+ case 'page':go(i);break
+ case 'dismiss':$('modal').close();break
+ case 'newcase':caseForm(true);break
+ case 'editcase':caseForm(false);break
+ case 'open':openCase(v);break
+ case 'savecase':Object.assign(find(tc.id),copy(tc));if(persist())toast('Test case saved');break
+ case 'labels':modal('Manage labels',field('Labels, separated by commas','lab',tc.labels.join(', ')),'Apply',()=>{tc.labels=labelsOf($('lab').value);detail()});break
+ case 'tab':tab=i;detail();break
+ case 'step':selectStep(i);break
+ case 'add':addStep(i);break
+ case 'insert':$('modal').close();tc.steps.splice(i,0,defaultStep(k));selectStep(i);$('sn').focus();break
+ case 'up':move(step,step-1);break
+ case 'down':move(step,step+1);break
+ case 'removeStep':tc.steps.splice(step,1);selectStep(Math.min(step,tc.steps.length-1));break
+ case 'export':{const url=URL.createObjectURL(new Blob([$('json').textContent],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=tc.id+'-workflow.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);break}
+ case 'st':suiteTab=i;suiteList();break
+ case 'newSuite':editSuite();break
+ case 'suite':editSuite(v);break
+ case 'mode':changeMode(i);break
+ case 'subset':subset=v;modernPicker();break
+ case 'addVisible':break
+ case 'direct':appendCases([v]);break
+ case 'slot':slot=i;modernPicker();if(pageWidth()<=940)document.querySelector('.insertSearch').scrollIntoView();break
+ case 'insertCase':
+  if(owned().some(c=>c.id===v)&&!suite.ids.includes(v)){
+   suite.ids.splice(slot++,0,v);updateMembers();toast('Added '+v+' at position '+slot)
+  }
+  break
+ case 'browse':stagePage=true;review=false;batchSearch();pageScroll(0,0);break
+ case 'reviewBatch':review=true;batchSearch();pageScroll(0,0);break
+ case 'keepPicking':review=false;batchSearch();break
+ case 'clearStaged':staged.clear();review=false;batchSearch();break
+ case 'unstage':staged.delete(v);review=staged.size>0;batchSearch();break
+ case 'leaveBatch':if(staged.size)modal('Discard pending selections?',staged.size+' checked cases have not been added yet. Your suite draft will stay unchanged.','Discard selection',leaveBatch);else leaveBatch();break
+ case 'applyBatch':{
+  const ids=[...staged]
+  leaveBatch()
+  appendCases(ids)
+  break
+ }
+ case 'pick':checklist();break
+ case 'batch':appendCases(mode===1?[...checked]:candidates().filter(c=>!excluded.has(c.id)).map(c=>c.id));break
+ case 'one':appendCases([v]);break
+ case 'clear':suite.ids=[];resetPicker();stagePage=false;drawPicker();break
+ case 'rm':if(mode===4&&suite.ids.indexOf(v)<slot)slot--;suite.ids=suite.ids.filter(x=>x!==v);updateMembers();break
+ case 'earlier':case 'later':{const j=suite.ids.indexOf(v);suite.ids.splice(j+(a==='earlier'?-1:1),0,suite.ids.splice(j,1)[0]);updateMembers();break}
+ case 'rule':{const lab=[...new Set(owned().flatMap(c=>c.labels))].sort()[i];picker.labs=picker.labs.includes(lab)?picker.labs.filter(x=>x!==lab):[...picker.labs,lab];drawPicker();break}
+ case 'resetRule':resetPicker();drawPicker();break
+ case 'saveSuite':saveSuite();break
+ case 'schedule':schedule(v);break
+ case 'unschedule':{const t=item($('targetId').value);$('modal').close();applySchedule(t,t.ids?'Manual only':'Not scheduled');break}
+ case 'run':run(v);break
+ case 'caseRun':showCaseRun(tc.reports[i][5]);break
+ case 'jumpEvidence':{
+  const panel=$('singleCase');panel.open=true
+  const fold=panel.querySelector('.evFold')
+  if(fold.getAttribute('aria-expanded')==='false')fold.click()
+  panel.querySelector('.evidence').scrollIntoView({block:'start'})
+  panel.querySelector('[data-media][aria-pressed=true]').focus({preventScroll:true});break
+ }
+ case 'log':showLog(runs[i]);break
+ case 'history':sf={q:'',team:'All teams'};suiteTab=1;go(1);break
+ case 'closeReport':{
+  if($('singleCase')&&returnFromCase){
+   const restore=returnFromCase;returnFromCase=null
+   document.title='Easy Test Plus · '+names[page];restore()
+  }else go(page)
+  break
+ }
+ case 'expandReport':case 'collapseReport':document.querySelectorAll('.runCase').forEach(c=>c.open=a==='expandReport');break
+ case 'jumpCase':{
+  const panel=$('runCase'+i);panel.open=true
+  document.querySelectorAll('.runNav button').forEach(b=>b.classList.toggle('on',b===el))
+  panel.scrollIntoView({block:'start'});panel.querySelector('summary').focus({preventScroll:true});break
+ }
+ case 'newTeam':createTeam();break
+ case 'delTeam':deleteTeam(i);break
+ case 'viewTeam':lib={q:'',team:teams[i].name,result:results[0],labels:[]};go(0);break
+ case 'ai':ai();break
+ case 'ainew':aiReset();break
+ case 'aiexpand':resizeAssistant();break
+ case 'aiclose':closeAssistant();break
+ case 'aisuggest':answer(aiState.prompts[i][1]);break
+ case 'aiall':answer('Show all test cases');break
+ case 'aiclearscope':{
+  const query=el.closest('.aiTurn')?.querySelector('.aiMine').textContent
+  aiTeam.value='All teams';aiTeam.onchange()
+  if(query)answer(query)
+  break
+ }
+ case 'aiopen':case 'airun':aiAction(v,a==='airun');break
+ }
+})
+const route=location.hash.slice(1).toLowerCase()
+if(/^[a-f]$/.test(route)){mode='abcdef'.indexOf(route);page=1;nav();editSuite(suites[0]?.id);if(!mode)checklist()}
+else go(route==='suites'?1:0)
+if(route==='assistant')ai(false)
+else try{if(sessionStorage.getItem(dockKey)==='open')ai(false)}catch{}
+</script>
+</body>
+</html>
